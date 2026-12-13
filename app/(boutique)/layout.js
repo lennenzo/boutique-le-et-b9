@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { CartProvider } from '@/components/CartProvider';
 import Header from '@/components/Header';
+import Logo from '@/components/Logo';
+import { Snow } from '@/components/Decor';
 import { getSetting } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -11,6 +13,7 @@ export default async function BoutiqueLayout({ children }) {
   return (
     <CartProvider>
       <div className={`store${festive ? ' store-festive' : ''}`}>
+        {festive && <Snow count={37} />}
         <div className="marquee">
           <div className="wrap announcement">
             <span>{festive ? 'Joyeuses fêtes de la part de B9R & Lennenzo' : 'Scripts FiveM, créés par B9R & Lennenzo'}</span>
@@ -23,13 +26,28 @@ export default async function BoutiqueLayout({ children }) {
         <Header festive={festive} />
         <main>{children}</main>
         <footer className="footer">
-          <div className="wrap footer-row">
-            <div>© {new Date().getFullYear()} B9R &amp; Lennenzo Script</div>
-            <div className="footer-links">
-              <Link href="/cgv">CGV et remboursements</Link>
+          {festive && <div className="footer-holiday-trim" aria-hidden="true" />}
+          <div className="wrap footer-content">
+            <div className="footer-brand">
+              <Logo festive={festive} />
+              <p>Des scripts pour ton serveur FiveM, faits et testés par B9R &amp; Lennenzo.</p>
+            </div>
+            <div className="footer-column">
+              <strong>Boutique</strong>
+              <Link href="/#scripts">Nos scripts</Link>
+              <Link href="/#etapes">Comment ça marche</Link>
               <Link href="/compte">Mes achats</Link>
+            </div>
+            <div className="footer-column">
+              <strong>Informations</strong>
+              <Link href="/cgv">CGV et remboursements</Link>
+              <a href={discord} target="_blank" rel="noreferrer">Support Discord</a>
               <Link href="/admin">Admin</Link>
             </div>
+          </div>
+          <div className="wrap footer-bottom">
+            <span>© {new Date().getFullYear()} B9R &amp; Lennenzo Script</span>
+            <span>Paiement sécurisé par Stripe</span>
           </div>
         </footer>
         {discord ? (

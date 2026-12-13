@@ -473,3 +473,163 @@ table.t td{padding:12px;border-bottom:1px solid #1A1435;vertical-align:middle}
 .store .thumb{background:#201032}
 .store .ph{background:#190c2a;color:#cbb3e3}
 .store .featured-image.ph{background:#301250;color:#f6eafa}
+
+/* NOËL / ÉDITION VIOLETTE
+   Une vraie toile de fond continue, noire puis violette, avec décor photographique.
+   Les cartes restent mates, le contraste et les zones cliquables restent prioritaires. */
+.store{
+  --bg:#07000d;--bg2:#10031e;--card:#0c0315;--card2:#160727;
+  --line:#382056;--line2:#583480;--ink:#fff;--text:#eee6ff;--muted:#d1c1e7;--dim:#bda6d9;
+  --v1:#c08aff;--v2:#8224e5;--grad:linear-gradient(115deg,#6b16cf 0%,#a33eff 100%);
+  background:radial-gradient(ellipse at 33% 6%,#351063 0%,transparent 43%),
+    radial-gradient(ellipse at 97% 36%,#440a76 0%,transparent 43%),
+    radial-gradient(ellipse at 5% 80%,#390b67 0%,transparent 48%),
+    linear-gradient(146deg,#000 0%,#100320 28%,#26053d 49%,#07000e 76%,#1d052e 100%);
+  background-color:#07000d;
+}
+.store main{position:relative;z-index:1}
+.store .snow{z-index:0;opacity:.58;pointer-events:none}
+.store .snow span{background:#f6eaff;box-shadow:0 0 7px #e7d4ff7d}
+.store .marquee{background:linear-gradient(100deg,#360769 0%,#6515b4 37%,#9734ea 100%);position:relative;z-index:5}
+.store .header{background:linear-gradient(90deg,#000,#10021c 55%,#160529);border-color:#4c246659}
+.store .header-row{min-height:82px}
+.store .logo-name{letter-spacing:-.03em}
+.store .pillnav .on{background:linear-gradient(125deg,#31105a,#50217a);color:#fff}
+.store .pillnav a:hover,.store .pillnav button:hover{background:#3b1d61;color:#fff}
+.store .cart-btn{background:var(--grad)}
+.store .festive-garland{height:104px;margin-bottom:-32px}
+.store .garland-foliage{filter:drop-shadow(0 3px 6px #0008);background-size:auto 100%}
+.store .garland-wire i{width:4px;height:4px;box-shadow:0 0 4px 1px var(--light),0 0 13px 4px var(--light)}
+.store .hero-wrap{padding-top:36px}
+.store-festive .hero-wrap{padding-top:39px}
+.store .hero{background:linear-gradient(127deg,#07000e,#1b0634);border:1px solid #7140a7a1;border-radius:23px;box-shadow:0 15px 42px #02000460;min-height:438px}
+.hero-copy{background:linear-gradient(120deg,#08000e 0%,#180427 52%,#351155 100%);isolation:isolate;position:relative}
+.hero-copy>:not(.hero-holiday-branch){position:relative;z-index:1}
+.hero-holiday-branch{position:absolute;z-index:0;pointer-events:none;right:-1px;top:0;width:clamp(92px,9.4vw,155px);height:auto;max-height:185px;object-fit:contain;object-position:right top;filter:drop-shadow(0 8px 8px #0008)}
+.store .chip{background:#381420b3;border-color:#a35c45;color:#ffe4bf;box-shadow:0 2px 12px #0003;padding:8px 11px}
+.chip-dot{background:#ffd393;box-shadow:0 0 8px #ffd39375}
+.chip-line{background:#a86858}
+.store .hero h1{letter-spacing:-.056em}
+.store .grad-text{background:linear-gradient(95deg,#e2bcff 0%,#b771ff 43%,#a43cfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.store .hero-description{color:#e1d3ef}
+.store .checks{color:#d6c3e9}
+.store .hero-media{background:#7d28dd}
+.hero-media::before{background:radial-gradient(ellipse at 91% -7%,#c467ff 0%,transparent 57%),radial-gradient(ellipse at -9% 103%,#370b68 0%,transparent 65%),linear-gradient(125deg,#5c13ad,#8b2de3)}
+.hero-media::after{border-color:#ffffff33;box-shadow:0 0 0 35px #ffffff0d,0 0 0 95px #ffffff08}
+.featured-link{background:#090410;border:1px solid #d2a8ff8c;box-shadow:0 14px 29px #27005265}
+.featured-caption{color:#fff}
+.feature-arrow{background:#2b1144;color:#ddb7ff}
+.store .btn-ghost{background:#160827;border-color:#684295;color:#f7edff}
+.store .btn-ghost:hover{background:#331355;color:#fff}
+.store .btn-primary{background:var(--grad);box-shadow:0 2px 0 #390971}
+.store .btn-primary:hover{background:linear-gradient(115deg,#8532de,#b559ff);box-shadow:0 4px 16px #b278ff3b}
+.store .catalog-section{padding-top:38px;padding-bottom:55px}
+.store .catalog-heading{position:relative;min-height:92px;padding-right:240px;padding-bottom:18px;margin-bottom:21px;border-bottom:1px solid #b887f23b;align-items:end}
+.store:not(.store-festive) .catalog-heading{min-height:0;padding-right:0}
+.catalog-holiday-gifts{position:absolute;right:0;bottom:0;pointer-events:none;width:216px;height:110px;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 7px 9px #0007)}
+.store .catalog-heading h2,.store .process-heading h2{font-size:clamp(29px,3.5vw,44px);letter-spacing:-.045em;line-height:1.15;margin:0}
+.store .catalog-heading .section-intro,.store .process-heading .section-intro{color:#dbcaf0}
+.catalog-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding:12px;border:1px solid #74479f80;background:#10031de3;border-radius:12px}
+.catalog-categories{flex:1 1 250px;min-width:0}
+.catalog-controls{display:flex;gap:8px;flex:1 1 340px;min-width:0}
+.catalog-search{background:#09020f;border:1px solid #573080;border-radius:9px;display:flex;align-items:center;gap:9px;padding:0 12px;min-width:120px;flex:1;color:#c69aff}
+.catalog-search input{background:none;color:#f4eaff;border:0;outline:none;min-width:0;flex:1;height:42px;font:inherit;font-size:13px}
+.catalog-search:focus-within{outline:2px solid #aa78ec}
+.catalog-search input::placeholder{color:#ae9ac9}
+.store .catalog-sort{width:auto;min-width:135px;padding:0 9px;min-height:42px;font-size:12px}
+.catalog-results{font-size:12px;color:#e1c6ff;font-weight:700;padding:0 5px;white-space:nowrap}
+.store .card{background:linear-gradient(135deg,#0a0311 0%,#10051c 100%);border-color:#633c8b9c;box-shadow:0 4px 17px #05000b40}
+.store .card-hover:hover{border-color:#b568fc;box-shadow:0 10px 28px #29094c80}
+.store .product-img{border:1px solid #3d2456}
+.store .product-category,.store .product-detail{color:#d2a5ff}
+.store .product-foot{border-color:#523172}
+.store .price s{color:#bca5d3}
+.process-section{position:relative;margin:0;padding-top:35px;background:radial-gradient(ellipse at 48% 0%,#380b6455,transparent 80%),#090112c4;border-top:1px solid #70449a68;border-bottom:1px solid #70449a68}
+.store .process-section .section{padding-bottom:40px}
+.store .process-heading{margin:0 0 24px}
+.store .process-festive{min-height:122px;position:relative;display:flex;justify-content:center;text-align:center;align-items:center;padding:16px 150px}
+.process-branch{position:absolute;width:100px;height:118px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 9px #0008);top:0}
+.process-branch-left{left:0;object-position:left top}
+.process-branch-right{right:0;object-position:right top}
+.store .step{background:linear-gradient(145deg,#12041f,#1a082c);border:1px solid #68408e9c}
+.step-icon{background:linear-gradient(130deg,#582298,#2e0e50);color:#f1d7ff}
+.step-number{color:#d2b6ef}
+.store .metrics-section{padding-top:28px;padding-bottom:31px}
+.store .stats{background:#10031dd9;border-color:#70459b9e;box-shadow:0 5px 19px #0003;border-radius:15px}
+.store .stat-val{color:#d3a2ff}
+.store .stat-lbl{color:#e2caf5}
+.store .stat:not(:last-child){border-color:#63398b78}
+.store .support-section{padding-bottom:45px}
+.store .cta{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);background:linear-gradient(112deg,#3a0871 0%,#6316b2 58%,#9630ef 100%);border:1px solid #c388ff8c;min-height:190px;padding:30px 37px;gap:20px;box-shadow:0 14px 30px #0003}
+.store .cta-holiday{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);align-items:center;min-height:230px}
+.store .cta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 93% 5%,#c373ff85,transparent 50%)}
+.cta-copy{position:relative;z-index:1;max-width:650px}
+.store .cta .btn-white{margin-top:20px;background:#fff;color:#5913a7;padding:0 19px}
+.store .cta .btn-white:hover{background:#f2dcff}
+.cta-holiday-gifts{width:min(100%,380px);max-height:240px;object-fit:contain;object-position:center bottom;justify-self:center;align-self:end;filter:drop-shadow(0 8px 10px #2b014366);pointer-events:none}
+.store .footer{position:relative;background:linear-gradient(110deg,#06000c,#160625 75%,#1e0732);border-color:#6339888a}
+.footer-holiday-trim{height:52px;margin-top:-12px;pointer-events:none;background:url('/images/holiday-garland.webp') repeat-x center top / auto 100%;filter:drop-shadow(0 3px 3px #0008)}
+.footer-content{display:grid;grid-template-columns:1.25fr .75fr .8fr;gap:45px;align-items:start;padding-top:28px;padding-bottom:30px}
+.footer-brand{max-width:340px}
+.footer-brand p{font-size:13px;line-height:1.7;margin:14px 0 0;color:var(--muted)}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:13px;color:var(--muted)}
+.footer-column strong{font-size:13px;font-weight:800;color:#fff;margin-bottom:1px}
+.footer-column a:hover{color:#e4c1ff}
+.footer-bottom{border-top:1px solid #59328075;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:18px;padding-bottom:23px;color:var(--dim);font-size:11px;padding-right:210px!important}
+.store .help{background:var(--grad);box-shadow:0 5px 18px #3a0679a0}
+.store .input{background:#0b0316;color:#fff;border-color:#69399b}
+.store .row-item{background:#12041f;border-color:#50316e}
+.store .badge{background:#331651;color:#f1d7ff}
+.store .empty{background:#0e0319;border-color:#593788}
+@media(min-width:1400px){
+  .store .hero h1{font-size:70px}
+  .store .hero-copy{padding-left:60px}
+}
+@media(max-width:1000px){
+  .hero-holiday-branch{width:105px;max-height:150px}
+  .store .catalog-heading{padding-right:190px}
+  .catalog-holiday-gifts{width:178px;height:95px}
+  .footer-content{gap:28px}
+}
+@media(max-width:790px){
+  .store .header-row{min-height:auto}
+  .store .festive-garland{height:72px;margin-bottom:-23px}
+  .store .hero-wrap,.store-festive .hero-wrap{padding-top:30px}
+  .hero-holiday-branch{width:105px}
+  .store .catalog-section{padding-top:23px;padding-bottom:35px}
+  .store .catalog-heading{padding-right:130px;min-height:82px;padding-bottom:14px;margin-bottom:16px}
+  .catalog-holiday-gifts{width:124px;height:78px}
+  .store .catalog-heading .section-intro{font-size:12px}
+  .store .process-festive{min-height:99px;padding:10px 80px}
+  .process-branch{width:72px;height:94px}
+  .store .cta-holiday{grid-template-columns:minmax(0,1fr) minmax(130px,.6fr);padding:24px;min-height:180px}
+  .cta-holiday-gifts{max-height:180px;min-width:0}
+  .footer-content{grid-template-columns:1fr 1fr;gap:25px 14px}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{padding-right:24px!important;padding-bottom:65px}
+}
+@media(max-width:480px){
+  .store .festive-garland{height:63px;margin-bottom:-24px}
+  .store .hero-wrap,.store-festive .hero-wrap{padding-top:24px}
+  .store .hero{min-height:0;border-radius:16px}
+  .hero-holiday-branch{width:76px;max-height:100px}
+  .store .hero-copy{padding:27px 20px}
+  .store .chip{max-width:calc(100% - 52px);font-size:10px;gap:6px;padding:6px 8px}
+  .store .hero h1{font-size:clamp(34px,8.6vw,46px)}
+  .store .catalog-heading{min-height:66px;padding-right:98px}
+  .catalog-holiday-gifts{width:95px;height:64px}
+  .store .process-festive{padding:10px 52px;min-height:100px}
+  .process-branch{width:49px;height:80px}
+  .store .process-heading h2{font-size:25px}
+  .store .process-heading .section-intro{font-size:12px}
+  .store .cta-holiday{grid-template-columns:1fr;padding:25px;gap:0;min-height:0}
+  .cta-holiday-gifts{justify-self:end;width:66%;margin-top:9px;max-height:125px}
+  .store .catalog-sort{min-width:112px;width:112px}
+  .catalog-controls{flex-wrap:wrap;gap:7px}
+  .catalog-search{flex:1 1 100%}
+  .catalog-results{flex:1}
+  .footer-content{padding-top:18px;padding-bottom:21px}
+  .footer-bottom{padding-right:14px!important}
+  .footer-holiday-trim{height:34px}
+}
+@media(prefers-reduced-motion:reduce){.store .snow{display:none}}

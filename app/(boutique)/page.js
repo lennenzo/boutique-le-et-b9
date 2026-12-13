@@ -36,6 +36,7 @@ export default async function Home() {
       <section className="hero-wrap wrap">
         <div className="hero">
           <div className="hero-copy">
+            {festive && <img className="hero-holiday-branch" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" fetchPriority="high" />}
             {festive && <div className="chip"><span className="chip-dot" /> Édition de Noël <span className="chip-line" /> Offres de fin d’année</div>}
             <h1 className="display">Scripts FiveM,<br /><span className="grad-text">prêts à l’emploi.</span></h1>
             <p className="hero-description">Faits et testés sur nos propres serveurs par B9R &amp; Lennenzo. Tu paies, tu télécharges, tu ensure.</p>
@@ -72,6 +73,40 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="scripts" className="wrap section catalog-section">
+        {products.length ? (
+          <Catalog categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, price_cents: p.price_cents }))} festive={festive}>
+            {products.map(p => <ProductCard key={p.id} p={p} />)}
+          </Catalog>
+        ) : (
+          <>
+            <div className="section-head catalog-heading"><div><h2 className="display">Nos scripts</h2><p className="muted section-intro">Découvre nos créations pour ton serveur FiveM.</p></div>{festive && <img className="catalog-holiday-gifts" src="/images/noel-gifts.webp" alt="" aria-hidden="true" loading="lazy" />}</div>
+            <div className="empty">
+              <div className="display" style={{ fontSize: 26 }}>{dbError ? 'Boutique en maintenance' : 'Les scripts arrivent'}</div>
+              <p style={{ margin: '8px 0 0' }}>{dbError ? 'Reviens dans quelques minutes.' : 'Reviens bientôt pour découvrir nos créations.'}</p>
+            </div>
+          </>
+        )}
+      </section>
+
+      <section id="etapes" className="process-section">
+        <div className="wrap section">
+          <div className={`section-head process-heading${festive ? ' process-festive' : ''}`}>
+            {festive && <img className="process-branch process-branch-left" src="/images/noel-corner-left.webp" alt="" aria-hidden="true" loading="lazy" />}
+            <div><h2 className="display">Trois étapes, c’est tout.</h2><p className="muted section-intro">De ton choix à ton serveur.</p></div>
+            {festive && <img className="process-branch process-branch-right" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" loading="lazy" />}
+          </div>
+          <div className="steps">
+            {steps.map(([title, desc, path], i) => (
+              <div key={title} className="card step">
+                <div className="step-top"><span className="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg></span><span className="step-number">Étape {i+1}</span></div>
+                <h3>{title}</h3><p>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="wrap metrics-section" aria-label="Statistiques de la boutique">
         <div className="stats">
           {[
@@ -88,44 +123,15 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="scripts" className="wrap section catalog-section">
-        {products.length ? (
-          <Catalog categories={categories} cats={products.map(p => p.category)}>
-            {products.map(p => <ProductCard key={p.id} p={p} />)}
-          </Catalog>
-        ) : (
-          <>
-            <div className="section-head"><div><h2 className="display">Nos scripts</h2><p className="muted section-intro">Découvre nos créations pour ton serveur FiveM.</p></div></div>
-            <div className="empty">
-              <div className="display" style={{ fontSize: 26 }}>{dbError ? 'Boutique en maintenance' : 'Les scripts arrivent'}</div>
-              <p style={{ margin: '8px 0 0' }}>{dbError ? 'Reviens dans quelques minutes.' : 'Reviens bientôt pour découvrir nos créations.'}</p>
-            </div>
-          </>
-        )}
-      </section>
-
-      <section id="etapes" className="process-section">
-        <div className="wrap section">
-          <div className="section-head"><div><h2 className="display">Trois étapes, c’est tout.</h2><p className="muted section-intro">De ton choix à ton serveur.</p></div></div>
-          <div className="steps">
-            {steps.map(([title, desc, path], i) => (
-              <div key={title} className="card step">
-                <div className="step-top"><span className="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg></span><span className="step-number">Étape {i+1}</span></div>
-                <h3>{title}</h3><p>{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {discord && (
         <section className="wrap section support-section">
-          <div className="cta">
-            <div>
+          <div className={`cta${festive ? ' cta-holiday' : ''}`}>
+            <div className="cta-copy">
               <h2 className="display">Une question avant d’acheter ?</h2>
               <p>On répond nous-mêmes sur le Discord.</p>
+              <a href={discord} className="btn btn-white" target="_blank" rel="noreferrer">Rejoindre le Discord <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             </div>
-            <a href={discord} className="btn btn-white" target="_blank" rel="noreferrer">Rejoindre le Discord <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            {festive && <img className="cta-holiday-gifts" src="/images/noel-gifts.webp" alt="" aria-hidden="true" loading="lazy" />}
           </div>
         </section>
       )}
