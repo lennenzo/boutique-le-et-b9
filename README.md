@@ -68,6 +68,10 @@ Vercel > Settings > **Domains** > ajoute ton domaine et suis les instructions DN
 - **Supprimer un script déjà vendu** : il est seulement masqué, pour que les acheteurs gardent leur téléchargement.
 - **Fichiers** : les zips sont stockés avec un nom aléatoire impossible à deviner et ne sont jamais affichés sur le site ; le lien n’est donné qu’après achat.
 
+## Stickers
+- **Sur les scripts** : dans l’admin, coche jusqu’à 4 stickers par script (Nouveau, Best-seller, Populaire, Exclusif, Édition Noël, Offre limitée, Mise à jour, 0.00 ms, MAJ à vie, 100 % FR, Bientôt). Le sticker « -X % » s’ajoute tout seul quand un prix barré est rempli. Ils s’affichent sur les cartes, la fiche du script et le message Discord.
+- **Déco de Noël** (HO HO HO, sucre d’orge, cadeau, étoile, flocon, « FiveM Ready », « Fait main par B9R & Lennenzo ») : bouton Affichés/Masqués sur le tableau de bord de l’admin.
+
 ## Liaison avec le Discord
 Sur Discord : *Paramètres du salon > Intégrations > Webhooks > Nouveau webhook > Copier l’URL du webhook*, puis colle-la dans la variable Vercel correspondante et Redeploy.
 - **Salon catalogue** (`DISCORD_WEBHOOK_CATALOGUE`) : chaque script publié dans l’admin y est posté (image, prix, framework, bouton d’achat). Modifier le script met le message à jour ; le masquer ou le supprimer retire le message. Bouton « Republier tout le catalogue » sur le tableau de bord.

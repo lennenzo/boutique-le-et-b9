@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { sql, ensureSchema } from '@/lib/db';
+import { sql, ensureSchema, getSetting } from '@/lib/db';
+import DecoToggle from '@/components/admin/DecoToggle';
 import { euros } from '@/lib/format';
 import DiscordSync from '@/components/admin/DiscordSync';
 
@@ -54,6 +55,7 @@ export default async function Dashboard() {
               <span>{l}</span><span style={{ color: ok ? '#86EFAC' : '#FDA4AF', fontWeight: 800 }}>{ok ? 'OK' : 'À régler'}</span>
             </div>
           ))}
+          <DecoToggle initial={await getSetting('deco_stickers', true)} />
           {process.env.DISCORD_WEBHOOK_CATALOGUE ? <DiscordSync /> : null}
         </section>
       </div>

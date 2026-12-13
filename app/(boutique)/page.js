@@ -1,4 +1,5 @@
-import { listProducts, getPublicStats } from '@/lib/db';
+import { listProducts, getPublicStats, getSetting } from '@/lib/db';
+import { Deco, HoHoHo, CandyCane, Gift, Star, Snowflake, FivemReady, MadeBy } from '@/components/DecoStickers';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
 
@@ -12,8 +13,9 @@ export default async function Home() {
   let products = [];
   let stats = { scripts: 0, clients: 0, commandes: 0, telechargements: 0 };
   let dbError = false;
+  let deco = true;
   try {
-    [products, stats] = await Promise.all([listProducts(), getPublicStats()]);
+    [products, stats, deco] = await Promise.all([listProducts(), getPublicStats(), getSetting('deco_stickers', true)]);
   } catch (e) {
     console.error('[store_b9r] base de données indisponible :', e.message);
     dbError = true;
@@ -25,6 +27,14 @@ export default async function Home() {
   return (
     <>
       <section className="wrap hero">
+        {deco ? (
+          <>
+            <Deco style={{ left: '34%', top: 26 }} r={8}><HoHoHo /></Deco>
+            <Deco style={{ left: -46, bottom: 90 }} r={-14} delay={1.2}><CandyCane /></Deco>
+            <Deco style={{ right: 6, bottom: 24 }} r={12} delay={0.6}><Star /></Deco>
+            <Deco style={{ left: '40%', bottom: 18 }} r={-6} delay={2}><MadeBy /></Deco>
+          </>
+        ) : null}
         <div className="reveal" style={{ flex: '1 1 500px', minWidth: 0 }}>
           <div className="chip"><b>NOËL</b>Offres de fin d’année sur la boutique</div>
           <h1 className="display">Scripts FiveM<br /><span className="grad-text">prêts à l’emploi</span></h1>
@@ -77,6 +87,12 @@ export default async function Home() {
       </section>
 
       <section id="scripts" className="wrap section">
+        {deco ? (
+          <>
+            <Deco style={{ right: -24, top: -36 }} r={10} delay={0.8}><FivemReady /></Deco>
+            <Deco style={{ left: '46%', top: -6 }} r={-12} delay={1.6}><Gift /></Deco>
+          </>
+        ) : null}
         {products.length ? (
           <Catalog categories={categories} cats={products.map((p) => p.category)}>
             {products.map((p) => (
@@ -95,6 +111,7 @@ export default async function Home() {
       </section>
 
       <section id="etapes" className="wrap section">
+        {deco ? <Deco style={{ right: 40, top: -10 }} r={14} delay={1}><Snowflake /></Deco> : null}
         <div className="eyebrow">Comment ça marche</div>
         <h2 className="display" style={{ fontSize: 52, margin: '8px 0 28px' }}>Trois étapes</h2>
         <div className="steps">

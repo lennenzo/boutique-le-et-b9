@@ -4,6 +4,8 @@ import { getProductBySlug } from '@/lib/db';
 import { euros } from '@/lib/format';
 import AddToCart from '@/components/AddToCart';
 import { cartPayload } from '@/components/ProductCard';
+import { productStickers } from '@/lib/stickers';
+import { StickerStack } from '@/components/Sticker';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +34,7 @@ export default async function ScriptPage({ params }) {
           )}
         </div>
         <aside className="card" style={{ flex: '1 1 340px', minWidth: 0, padding: 28, position: 'sticky', top: 24 }}>
+          <StickerStack list={productStickers(p)} size="md" className="stk-row" />
           <div className="eyebrow">{p.category}</div>
           <h1 className="display" style={{ fontSize: 44, margin: '8px 0 12px' }}>{p.name}</h1>
           <p className="muted" style={{ lineHeight: 1.6, margin: '0 0 20px' }}>{p.short_desc}</p>

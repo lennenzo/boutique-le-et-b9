@@ -3,16 +3,18 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { upload } from '@vercel/blob/client';
 import { saveProduct } from '@/lib/actions';
+import { STICKERS } from '@/lib/stickers';
+import Sticker from '@/components/Sticker';
 
 const CATS = ['Serveur', 'Staff', 'Économie', 'Joueur', 'Pack'];
 const FWS = ['ESX', 'QBCore', 'Qbox', 'ESX + QBCore', 'ESX + QBCore + Qbox', 'Standalone'];
 const fmt = (c) => (c || c === 0 ? (c / 100).toFixed(2).replace('.', ',') : '');
-const blank = { name: '', resource: '', short_desc: '', description: '', price: '', compare: '', framework: 'ESX', category: 'Serveur', version: '1.0.0', images: [], zip_url: '', zip_name: '', visible: true, position: 0 };
+const blank = { name: '', resource: '', short_desc: '', description: '', price: '', compare: '', framework: 'ESX', category: 'Serveur', version: '1.0.0', images: [], zip_url: '', zip_name: '', visible: true, position: 0, stickers: [] };
 
 export default function ProductForm({ product }) {
   const router = useRouter();
   const editing = !!product;
-  const init = editing ? { ...product, price: fmt(product.price_cents), compare: fmt(product.compare_cents), zip_url: product.zip_url || '', zip_name: product.zip_name || '' } : blank;
+  const init = editing ? { ...product, price: fmt(product.price_cents), compare: fmt(product.compare_cents), zip_url: product.zip_url || '', zip_name: product.zip_name || '', stickers: product.stickers || [] } : blank;
   const [f, setF] = useState(init);
   const [msg, setMsg] = useState(null);
   const [up, setUp] = useState('');
@@ -116,6 +118,21 @@ export default function ProductForm({ product }) {
         </div>
       ) : null}
       {up ? <div className="alert alert-ok">{up}</div> : null}
+      <div className="field">
+        <span>Stickers (4 max){f.compare ? ' · le « -X % » s’ajoute tout seul avec le prix barré' : ''}</span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '6px 2px' }}>
+          {Object.entries(STICKERS).map(([k, st]) => {
+            const on = f.stickers.includes(k);
+            return (
+              <button key={k} type="button" aria-pressed={on} title={on ? 'Retirer' : 'Ajouter'}
+                onClick={() => setF((x) => ({ ...x, stickers: on ? x.stickers.filter((y) => y !== k) : x.stickers.length >= 4 ? x.stickers : [...x.stickers, k] }))}
+                style={{ border: 0, background: 'transparent', padding: 4, cursor: 'pointer', opacity: on ? 1 : 0.35, filter: on ? 'none' : 'grayscale(.6)', transition: 'opacity .2s' }}>
+                <Sticker s={{ key: k, ...st }} tilt={on ? -3 : 0} />
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 700 }}>
         <input type="checkbox" checked={f.visible} onChange={set('visible')} style={{ width: 18, height: 18, accentColor: '#8B5CF6' }} /> Visible sur la boutique
       </label>

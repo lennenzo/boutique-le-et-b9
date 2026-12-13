@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import AddToCart from './AddToCart';
 import { euros } from '@/lib/format';
+import { productStickers } from '@/lib/stickers';
+import { StickerStack } from './Sticker';
 
 export function cartPayload(p) {
   return { id: p.id, slug: p.slug, name: p.name, price_cents: p.price_cents, image: (p.images || [])[0] || null };
@@ -13,6 +15,7 @@ export default function ProductCard({ p }) {
       <Link href={`/script/${p.slug}`} className="product-img" aria-label={`Voir ${p.name}`}>
         {img ? <img src={img} alt="" loading="lazy" /> : <div className="ph" style={{ height: '100%' }}>Aperçu à venir</div>}
         <span className="tag">{p.framework}</span>
+        <StickerStack list={productStickers(p)} />
       </Link>
       <div className="product-body">
         <h3><Link href={`/script/${p.slug}`}>{p.name}</Link></h3>
