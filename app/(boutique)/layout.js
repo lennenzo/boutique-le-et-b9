@@ -35,6 +35,7 @@ export default async function BoutiqueLayout({ children }) {
             <div className="footer-column">
               <strong>Boutique</strong>
               <Link href="/#scripts">Nos scripts</Link>
+              <Link href="/?offres=1#scripts">Promotions</Link>
               <Link href="/#etapes">Comment ça marche</Link>
               <Link href="/compte">Mes achats</Link>
             </div>

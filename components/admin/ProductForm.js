@@ -5,8 +5,8 @@ import { upload } from '@vercel/blob/client';
 import { saveProduct } from '@/lib/actions';
 import { STICKERS } from '@/lib/stickers';
 import Sticker from '@/components/Sticker';
+import { CATEGORIES as CATS } from '@/lib/categories';
 
-const CATS = ['Serveur', 'Staff', 'Économie', 'Joueur', 'Pack'];
 const FWS = ['ESX', 'QBCore', 'Qbox', 'ESX + QBCore', 'ESX + QBCore + Qbox', 'Standalone'];
 const fmt = (c) => (c || c === 0 ? (c / 100).toFixed(2).replace('.', ',') : '');
 const blank = { name: '', resource: '', short_desc: '', description: '', price: '', compare: '', framework: 'ESX', category: 'Serveur', version: '1.0.0', images: [], zip_url: '', zip_name: '', visible: true, position: 0, stickers: [] };
