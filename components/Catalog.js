@@ -36,50 +36,49 @@ export default function Catalog({ categories, items, festive, guide, children, i
   if (sort === 'promo') rows.sort((a,b) => (hasPromo(b) ? 1-b.price_cents/b.compare_cents : 0) - (hasPromo(a) ? 1-a.price_cents/a.compare_cents : 0));
   const filtered = category || promoOnly || query || sort !== 'recommended';
   const reset = () => {setQuery('');setCategory('');setPromoOnly(false);setSort('recommended')};
-  const resultTitle = promoOnly ? (category ? `Promotions · ${category}` : 'Promotions') : category || 'Tous les scripts';
   const result = rows.length ? <div className="grid product-grid">{rows.map(row => row.card)}</div> :
     <EmptyResult dbError={dbError} items={items} category={category} promoOnly={promoOnly} query={query} reset={reset}/>;
 
   return (
     <>
-      <div className="section-head catalog-heading">
-        <div>
-          <h2 className="display">Nos scripts</h2>
-          <p className="muted section-intro">{plural(items.length, 'script')} disponible{items.length === 1 ? '' : 's'} pour ton serveur FiveM.</p>
+      <div className="catalog-heading clean-catalog-heading">
+        <div><h2 className="display">Nos scripts</h2><p className="muted section-intro">Trouve le script adapté à ton serveur.</p></div>
+        <span className="catalog-total">{plural(items.length, 'script')} disponible{items.length === 1 ? '' : 's'}</span>
+      </div>
+      <div className="clean-catalog-tools" aria-label="Filtres du catalogue">
+        <div className="catalog-tabs" aria-label="Type d'offre">
+          <button type="button" className={!promoOnly ? 'active' : ''} aria-pressed={!promoOnly} onClick={() => setPromoOnly(false)}>Tous les scripts</button>
+          <button type="button" className={promoOnly ? 'active' : ''} aria-pressed={promoOnly} onClick={() => setPromoOnly(true)}>Promotions{promoCount > 0 && <span>{promoCount}</span>}</button>
         </div>
-        {festive && <img className="catalog-holiday-gifts" src="/images/noel-gifts.webp" alt="" aria-hidden="true" loading="lazy" />}
+        <div className="catalog-compact-controls">
+          <label className="clean-catalog-search" htmlFor="catalog-query">
+            <Icon name="search" size={17}/>
+            <input id="catalog-query" type="search" aria-label="Rechercher dans le catalogue" placeholder="Rechercher…" value={query} onChange={e => setQuery(e.target.value)} />
+          </label>
+          <label className="clean-catalog-select">
+            <Icon name="filter" size={17}/>
+            <select aria-label="Filtrer par catégorie" value={category} onChange={e => setCategory(e.target.value)}>
+              <option value="">Catégories</option>
+              {available.length > 0 && <optgroup label="Disponibles">{available.map(c => <option key={c} value={c}>{c}</option>)}</optgroup>}
+              {upcoming.length > 0 && <optgroup label="Autres catégories">{upcoming.map(c => <option key={c} value={c}>{c}</option>)}</optgroup>}
+            </select>
+          </label>
+          <label className="clean-catalog-select clean-sort">
+            <Icon name="sort" size={17}/>
+            <select aria-label="Trier les scripts" value={sort} onChange={e => setSort(e.target.value)}>
+              <option value="recommended">Trier</option>
+              <option value="promo">Meilleures promos</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
+        </div>
       </div>
-      <div className="catalog-filter-bar" aria-label="Filtres du catalogue">
-        <label className="filter-search" htmlFor="catalog-query">
-          <Icon name="search"/>
-          <input id="catalog-query" type="search" aria-label="Rechercher dans le catalogue" placeholder="Rechercher un script…" value={query} onChange={e => setQuery(e.target.value)} />
-        </label>
-        <label className={`filter-select${category ? ' filter-selected' : ''}`}>
-          <Icon name="filter"/>
-          <select aria-label="Filtrer par catégorie" value={category} onChange={e => setCategory(e.target.value)}>
-            <option value="">Toutes les catégories</option>
-            {available.length > 0 && <optgroup label="Scripts disponibles">{available.map(c => <option key={c} value={c}>{c}</option>)}</optgroup>}
-            {upcoming.length > 0 && <optgroup label="Autres catégories">{upcoming.map(c => <option key={c} value={c}>{c}</option>)}</optgroup>}
-          </select>
-        </label>
-        <label className="filter-select filter-sort">
-          <Icon name="sort"/>
-          <select aria-label="Trier les scripts" value={sort} onChange={e => setSort(e.target.value)}>
-            <option value="recommended">Recommandés</option>
-            <option value="promo">Meilleures promos</option>
-            <option value="price-asc">Prix croissant</option>
-            <option value="price-desc">Prix décroissant</option>
-          </select>
-        </label>
-        <button type="button" className={`filter-promos${promoOnly ? ' active' : ''}`} aria-pressed={promoOnly} onClick={() => setPromoOnly(v=>!v)}>
-          <Icon name="promo"/><span>Promotions</span><span className="filter-count">{promoCount}</span>
-        </button>
+      <div className="clean-catalog-result">
+        <span className="catalog-results" aria-live="polite">{plural(rows.length,'résultat')}{category ? ` · ${category}` : ''}</span>
+        {filtered && <button className="catalog-reset" type="button" onClick={reset}>Effacer les filtres</button>}
       </div>
-      <div className="catalog-result-bar">
-        <div><h3>{resultTitle}</h3><span className="catalog-results" aria-live="polite">{plural(rows.length,'résultat')}</span></div>
-        {filtered && <button className="catalog-reset" type="button" onClick={reset}>Réinitialiser</button>}
-      </div>
-      {guide ? <div className="catalog-split">{result}{guide}</div> : result}
+      {result}
     </>
   );
 }

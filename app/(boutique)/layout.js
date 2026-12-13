@@ -13,7 +13,7 @@ export default async function BoutiqueLayout({ children }) {
   return (
     <CartProvider>
       <div className={`store${festive ? ' store-festive' : ''}`}>
-        {festive && <Snow count={37} />}
+        {festive && <Snow count={15} />}
         <div className="marquee">
           <div className="wrap announcement">
             <span>{festive ? 'Joyeuses fêtes de la part de B9R & Lennenzo' : 'Scripts FiveM, créés par B9R & Lennenzo'}</span>

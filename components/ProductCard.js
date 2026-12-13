@@ -1,7 +1,5 @@
 import Link from 'next/link';
 import AddToCart from './AddToCart';
-import { productStickers } from '@/lib/stickers';
-import { StickerStack } from './Sticker';
 import ProductPrice from './ProductPrice';
 
 export function cartPayload(p) {
@@ -11,7 +9,6 @@ export function cartPayload(p) {
 export default function ProductCard({ p }) {
   const img = (p.images || [])[0];
   const href = `/script/${p.slug}`;
-  const labels = productStickers(p).filter(s => s.key !== 'promo');
   return (
     <article className="card card-hover product">
       <Link href={href} className="product-img" aria-label={`Voir ${p.name}`}>
@@ -24,7 +21,6 @@ export default function ProductCard({ p }) {
         </div>
         <h3><Link href={href}>{p.name}</Link></h3>
         <p className="product-description">{p.short_desc}</p>
-        <StickerStack list={labels} className="product-labels" />
         <div className="product-foot">
           <ProductPrice product={p} />
           <div className="product-actions">
