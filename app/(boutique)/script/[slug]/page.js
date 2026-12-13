@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getProductBySlug } from '@/lib/db';
-import { euros } from '@/lib/format';
+import ProductPrice from '@/components/ProductPrice';
 import AddToCart from '@/components/AddToCart';
 import { cartPayload } from '@/components/ProductCard';
 import { productStickers } from '@/lib/stickers';
@@ -33,21 +33,18 @@ export default async function ScriptPage({ params }) {
             <div className="ph" style={{ aspectRatio: '16/9', borderRadius: 18 }}>Aperçu à venir</div>
           )}
         </div>
-        <aside className="card" style={{ flex: '1 1 340px', minWidth: 0, padding: 28, position: 'sticky', top: 24 }}>
-          <StickerStack list={productStickers(p)} size="md" className="stk-row" />
+        <aside className="card script-purchase">
+          <StickerStack list={productStickers(p).filter(s => s.key !== "promo")} size="md" className="product-labels detail-labels" />
           <div className="eyebrow">{p.category}</div>
-          <h1 className="display" style={{ fontSize: 44, margin: '8px 0 12px' }}>{p.name}</h1>
+          <h1 className="display script-title">{p.name}</h1>
           <p className="muted" style={{ lineHeight: 1.6, margin: '0 0 20px' }}>{p.short_desc}</p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
             <span className="badge">{p.framework}</span>
             <span className="badge">v{p.version}</span>
             {p.resource ? <span className="badge">{p.resource}</span> : null}
           </div>
-          <div className="price" style={{ fontSize: 40, marginBottom: 18 }}>
-            {euros(p.price_cents)}
-            {p.compare_cents > p.price_cents ? <s>{euros(p.compare_cents)}</s> : null}
-          </div>
-          <AddToCart product={cartPayload(p)} />
+          <ProductPrice product={p} className="detail-price" />
+          <AddToCart product={cartPayload(p)} withIcon />
           <ul className="muted" style={{ margin: '22px 0 0', paddingLeft: 18, lineHeight: 1.9, fontSize: 14 }}>
             <li>Téléchargement immédiat après paiement</li>
             <li>Mises à jour incluses</li>
