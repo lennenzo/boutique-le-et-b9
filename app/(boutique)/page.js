@@ -71,7 +71,7 @@ export default async function Home({ searchParams }) {
             <p className="clean-hero-description">Des ressources créées et testées par B9R &amp; Lennenzo, faciles à installer et configurables en français.</p>
             <div className="hero-actions">
               <a href="#scripts" className="btn btn-primary">Découvrir les scripts <span aria-hidden="true">→</span></a>
-              {hasOffer && <Link href="/?offres=1#scripts" className="clean-text-link">Voir les promotions <span aria-hidden="true">↗</span></Link>}
+              {hasOffer && <Link href="/?offres=1#scripts" className="clean-text-link">Voir les promotions <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg></Link>}
             </div>
             <div className="clean-trust">
               <span><Check />Paiement sécurisé</span><span><Check />Téléchargement immédiat</span>
