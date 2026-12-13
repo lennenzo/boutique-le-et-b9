@@ -3,7 +3,6 @@ import { listProducts, getPublicStats, getSetting } from '@/lib/db';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
 import ProductPrice from '@/components/ProductPrice';
-import { euros } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -58,64 +57,53 @@ export default async function Home({ searchParams }) {
     .sort((a,b) => (1-b.price_cents/b.compare_cents) - (1-a.price_cents/a.compare_cents));
   const featured = offers[0] || products.find(p => (p.images || []).length) || products[0];
   const hasOffer = offers.length > 0;
-  const saved = hasOffer ? featured.compare_cents - featured.price_cents : 0;
   const img = featured?.images?.[0];
   const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
   const discord = process.env.NEXT_PUBLIC_DISCORD_URL || 'https://discord.gg/m9pXzKJ8Br';
 
   return (
     <>
-      <section className="hero-wrap wrap">
-        <div className="hero">
-          <div className="hero-copy">
-            {festive && <img className="hero-holiday-branch" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" fetchPriority="high" />}
-            {festive && <div className="chip"><span className="chip-dot" /> Édition de Noël {hasOffer && <><span className="chip-line" /> Offres de fin d’année</>}</div>}
-            <h1 className="display">Scripts FiveM,<br /><span className="grad-text">prêts à l’emploi.</span></h1>
-            <p className="hero-description">Faits et testés sur nos propres serveurs par B9R &amp; Lennenzo. Tu paies, tu télécharges, tu ensure.</p>
+      <section className="wrap clean-hero-wrap">
+        <div className="clean-hero">
+          <div className="clean-hero-copy">
+            {festive && <p className="clean-season"><span/> La boutique de Noël</p>}
+            <h1>Des scripts FiveM<br/> pour ton serveur.</h1>
+            <p className="clean-hero-description">Des ressources créées et testées par B9R &amp; Lennenzo, faciles à installer et configurables en français.</p>
             <div className="hero-actions">
               <a href="#scripts" className="btn btn-primary">Découvrir les scripts <span aria-hidden="true">→</span></a>
-              {hasOffer ? <Link href="/?offres=1#scripts" className="btn btn-ghost hero-promo-link"><span aria-hidden="true">%</span> Voir les promotions</Link> : <Link href="/compte" className="btn btn-ghost">Mes achats</Link>}
+              {hasOffer && <Link href="/?offres=1#scripts" className="clean-text-link">Voir les promotions <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg></Link>}
             </div>
-            <div className="checks">
-              <span><Check />Paiement sécurisé</span>
-              <span><Check />Accès immédiat</span>
-              <span><Check />Config en français</span>
+            <div className="clean-trust">
+              <span><Check />Paiement sécurisé</span><span><Check />Téléchargement immédiat</span>
             </div>
           </div>
-          <div id={hasOffer ? "promotions" : undefined} className={`hero-media${hasOffer ? " hero-offer" : ""}`}>
-            {festive && hasOffer && <img src="/images/noel-corner-left.webp" className="promo-holiday-branch" alt="" aria-hidden="true" fetchPriority="high" />}
-            <div className="hero-media-top">
-              <div className="hero-media-label">{hasOffer ? <span className="offer-label">{festive ? "Offres de Noël" : "Promotion en vedette"}</span> : <>B9R &amp; LENNENZO <span>·</span> FIVEM</>}</div>
-              <span className="hero-live"><i/> Testé sur nos serveurs</span>
-            </div>
-            <div className="showcase">
-              {featured ? (
-                <Link href={`/script/${featured.slug}`} className="featured-link" aria-label={`Découvrir ${featured.name}`}>
-                  {img ? <img className="featured-image" src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high" /> : <div className="ph featured-image">Aperçu à venir</div>}
-                  <div className="featured-caption">
-                    <div><span>{hasOffer ? "SCRIPT EN PROMOTION" : "APERÇU EN JEU"}</span><strong>{featured.name}</strong></div>
-                    <div className="feature-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
-                  </div>
-                  {hasOffer && <div className="featured-price-wrap"><ProductPrice product={featured} className="featured-price" /><span className="featured-saving">Économise {euros(saved)}</span></div>}
-                </Link>
-              ) : (
-                <div className="show-empty"><span className="code-mark">{'{ }'}</span><strong>Scripts FiveM</strong><span>Les aperçus seront bientôt disponibles.</span></div>
-              )}
-            </div>
-            <div className="media-footer"><span><i /> Scripts développés par nos soins</span>{hasOffer ? <Link href="/?offres=1#scripts" className="all-offers-link">Toutes les promos ({offers.length}) <span aria-hidden="true">→</span></Link> : <span>FiveM Ready</span>}</div>
+          <div className="clean-hero-feature" id={hasOffer ? "promotions" : undefined}>
+            {featured ? (
+              <Link href={`/script/${featured.slug}`} className="clean-feature-link" aria-label={`Découvrir ${featured.name}`}>
+                <div className="clean-feature-image">
+                  {img ? <img src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high"/> : <div className="ph">Aperçu à venir</div>}
+                  {hasOffer && <span className="clean-feature-tag">{festive ? 'Offre de Noël' : 'Promotion'}</span>}
+                </div>
+                <div className="clean-feature-caption">
+                  <div><span className="clean-feature-meta">{featured.framework} · {featured.category}</span><strong>{featured.name}</strong></div>
+                  {hasOffer ? <ProductPrice product={featured} className="clean-feature-price" /> : <span aria-hidden="true">↗</span>}
+                </div>
+              </Link>
+            ) : <div className="clean-feature-empty">Les prochains scripts seront disponibles ici.</div>}
+            {festive && <img className="clean-hero-deco" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" fetchPriority="high"/>}
           </div>
         </div>
       </section>
 
       <section id="scripts" className="wrap section catalog-section">
-        <Catalog key={`${initialQuery}-${initialPromo}`} categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, resource: p.resource, price_cents: p.price_cents, compare_cents: p.compare_cents }))} festive={festive} guide={products.length === 1 ? <PurchaseSteps festive={festive} compact /> : null} initialQuery={initialQuery} initialPromo={initialPromo} dbError={dbError}>
+        <Catalog key={`${initialQuery}-${initialPromo}`} categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, resource: p.resource, price_cents: p.price_cents, compare_cents: p.compare_cents }))} festive={festive} initialQuery={initialQuery} initialPromo={initialPromo} dbError={dbError}>
           {products.map(p => <ProductCard key={p.id} p={p} />)}
         </Catalog>
       </section>
 
-      {products.length !== 1 && <PurchaseSteps festive={festive} />}
+      <PurchaseSteps festive={false} />
 
-      <section className="wrap metrics-section" aria-label="Statistiques de la boutique">
+      {(stats.clients > 0 || stats.commandes > 0 || stats.telechargements > 0) && <section className="wrap metrics-section" aria-label="Statistiques de la boutique">
         <div className="stats">
           {[
             ['Scripts en ligne', stats.scripts],
@@ -129,7 +117,7 @@ export default async function Home({ searchParams }) {
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       {discord && (
         <section className="wrap section support-section">
