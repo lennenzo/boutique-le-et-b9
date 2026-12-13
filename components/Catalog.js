@@ -9,8 +9,8 @@ export default function Catalog({ categories, cats, children }) {
     <>
       <div className="section-head">
         <div>
-          <div className="eyebrow">Le catalogue</div>
           <h2 className="display">Nos scripts</h2>
+          <p className="muted section-intro">Découvre nos créations pour ton serveur FiveM.</p>
         </div>
         {categories.length > 1 ? (
           <div className="pillnav" role="tablist" aria-label="Catégories">

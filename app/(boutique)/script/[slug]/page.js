@@ -27,7 +27,7 @@ export default async function ScriptPage({ params }) {
         <div style={{ flex: '1 1 560px', minWidth: 0, display: 'grid', gap: 14 }}>
           {images.length ? (
             images.map((src, i) => (
-              <img key={src} src={src} alt={i === 0 ? `Aperçu de ${p.name}` : ''} style={{ width: '100%', borderRadius: 18, border: '1px solid #241C42' }} />
+              <img key={src} src={src} alt={i === 0 ? `Aperçu de ${p.name}` : ''} style={{ width: '100%', borderRadius: 18, border: '1px solid var(--line)' }} />
             ))
           ) : (
             <div className="ph" style={{ aspectRatio: '16/9', borderRadius: 18 }}>Aperçu à venir</div>

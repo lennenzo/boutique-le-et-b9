@@ -1,145 +1,134 @@
+import Link from 'next/link';
 import { listProducts, getPublicStats, getSetting } from '@/lib/db';
-import { Deco, HoHoHo, CandyCane, Gift, Star, Snowflake, FivemReady, MadeBy } from '@/components/DecoStickers';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
 
 export const dynamic = 'force-dynamic';
 
 const Check = () => (
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
 );
+
+const steps = [
+  ['Choisis ton script', 'Aperçus, framework et version sur chaque fiche.', 'M4 5h16v14H4zM4 10h16M9 10v9'],
+  ['Paie par carte', 'Paiement sécurisé par Stripe, directement sur le site.', 'M3 5h18v14H3zM3 10h18M7 15h4'],
+  ['Télécharge et ensure', 'Ton lien de téléchargement est disponible après le paiement. Les mises à jour sont incluses.', 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'],
+];
 
 export default async function Home() {
   let products = [];
   let stats = { scripts: 0, clients: 0, commandes: 0, telechargements: 0 };
   let dbError = false;
-  let deco = true;
+  let festive = true;
   try {
-    [products, stats, deco] = await Promise.all([listProducts(), getPublicStats(), getSetting('deco_stickers', true)]);
+    [products, stats, festive] = await Promise.all([listProducts(), getPublicStats(), getSetting('deco_stickers', true)]);
   } catch (e) {
     console.error('[store_b9r] base de données indisponible :', e.message);
     dbError = true;
   }
-  const imgs = products.flatMap((p) => (p.images || []).slice(0, 1)).slice(0, 3);
-  const categories = [...new Set(products.map((p) => p.category).filter(Boolean))];
+  const featured = products.find(p => (p.images || []).length) || products[0];
+  const img = featured?.images?.[0];
+  const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
   const discord = process.env.NEXT_PUBLIC_DISCORD_URL || 'https://discord.gg/m9pXzKJ8Br';
 
   return (
     <>
-      <section className="wrap hero">
-        {deco ? (
-          <>
-            <Deco style={{ left: '34%', top: 26 }} r={8}><HoHoHo /></Deco>
-            <Deco style={{ left: -46, bottom: 90 }} r={-14} delay={1.2}><CandyCane /></Deco>
-            <Deco style={{ right: 6, bottom: 24 }} r={12} delay={0.6}><Star /></Deco>
-            <Deco style={{ left: '40%', bottom: 18 }} r={-6} delay={2}><MadeBy /></Deco>
-          </>
-        ) : null}
-        <div className="reveal" style={{ flex: '1 1 500px', minWidth: 0 }}>
-          <div className="chip"><b>NOËL</b>Offres de fin d’année sur la boutique</div>
-          <h1 className="display">Scripts FiveM<br /><span className="grad-text">prêts à l’emploi</span></h1>
-          <p className="muted" style={{ fontSize: 18, lineHeight: 1.65, margin: '0 0 32px', maxWidth: 480 }}>
-            Faits et testés sur nos propres serveurs par B9R &amp; Lennenzo. Tu paies, tu télécharges, tu ensure.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href="#scripts" className="btn btn-primary btn-round">Voir les scripts <span className="ico">→</span></a>
-            <a href="/compte" className="btn btn-ghost btn-round">Mes achats <span className="ico">→</span></a>
-          </div>
-          <div className="checks">
-            <span><Check />Paiement sécurisé</span>
-            <span><Check />Accès immédiat</span>
-            <span><Check />Config en français</span>
-          </div>
-        </div>
-        <div className="reveal" style={{ flex: '1 1 460px', minWidth: 0, display: 'flex', justifyContent: 'center', animationDelay: '.15s' }}>
-          <div className="showcase">
-            <div className="ring" aria-hidden="true" />
-            <div className="ring" aria-hidden="true" style={{ border: 0 }}><div className="ring-spin"><i /></div></div>
-            <div className="show-main">
-              {imgs[0] ? <img src={imgs[0]} alt="Aperçu d’un script en jeu" /> : <div className="ph">Tes aperçus s’afficheront ici</div>}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 6px 4px', fontSize: 13 }}>
-                <span style={{ fontWeight: 800, color: '#fff' }}>Aperçu en jeu</span>
-                <span style={{ display: 'flex', gap: 6, alignItems: 'center', color: '#86EFAC', fontWeight: 700 }}>
-                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4ADE80' }} />Testé sur nos serveurs
-                </span>
-              </div>
+      <section className="hero-wrap wrap">
+        <div className="hero">
+          <div className="hero-copy">
+            {festive && <div className="chip"><span className="chip-dot" /> Édition de Noël <span className="chip-line" /> Offres de fin d’année</div>}
+            <h1 className="display">Scripts FiveM,<br /><span className="grad-text">prêts à l’emploi.</span></h1>
+            <p className="hero-description">Faits et testés sur nos propres serveurs par B9R &amp; Lennenzo. Tu paies, tu télécharges, tu ensure.</p>
+            <div className="hero-actions">
+              <a href="#scripts" className="btn btn-primary">Découvrir les scripts <span aria-hidden="true">→</span></a>
+              <Link href="/compte" className="btn btn-ghost">Mes achats</Link>
             </div>
-            {imgs[1] ? <img src={imgs[1]} alt="" className="show-small" style={{ right: '-2%', top: 0, animation: 'b9rFloat 6s ease-in-out 1s infinite' }} /> : null}
-            {imgs[2] ? <img src={imgs[2]} alt="" className="show-small" style={{ left: 0, bottom: '-3%', animation: 'b9rFloat 6.5s ease-in-out 2s infinite' }} /> : null}
+            <div className="checks">
+              <span><Check />Paiement sécurisé</span>
+              <span><Check />Accès immédiat</span>
+              <span><Check />Config en français</span>
+            </div>
+          </div>
+          <div className="hero-media">
+            <div className="hero-media-top">
+              <div className="hero-media-label">B9R &amp; LENNENZO <span>·</span> FIVEM</div>
+              <span className="hero-live"><i/> Testé sur nos serveurs</span>
+            </div>
+            <div className="showcase">
+              {featured ? (
+                <Link href={`/script/${featured.slug}`} className="featured-link" aria-label={`Découvrir ${featured.name}`}>
+                  {img ? <img className="featured-image" src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high" /> : <div className="ph featured-image">Aperçu à venir</div>}
+                  <div className="featured-caption">
+                    <div><span>APERÇU EN JEU</span><strong>{featured.name}</strong></div>
+                    <div className="feature-arrow" aria-hidden="true">↗</div>
+                  </div>
+                </Link>
+              ) : (
+                <div className="show-empty"><span className="code-mark">{'{ }'}</span><strong>Scripts FiveM</strong><span>Les aperçus seront bientôt disponibles.</span></div>
+              )}
+            </div>
+            <div className="media-footer"><span><i /> Scripts développés par nos soins</span><span>FiveM Ready</span></div>
           </div>
         </div>
       </section>
 
-      <section className="wrap section" style={{ paddingBottom: 72 }}>
+      <section className="wrap metrics-section" aria-label="Statistiques de la boutique">
         <div className="stats">
           {[
-            ['◎', stats.clients, 'Clients'],
-            ['↓', stats.telechargements, 'Téléchargements'],
-            ['✓', stats.commandes, 'Commandes'],
-            ['{ }', stats.scripts, 'Scripts en ligne'],
-          ].map(([ico, v, l]) => (
-            <div key={l} className="card card-hover stat">
-              <div className="stat-ico">{ico}</div>
-              <div><div className="stat-val">{Number(v || 0).toLocaleString('fr-FR')}</div><div className="stat-lbl">{l}</div></div>
+            ['Scripts en ligne', stats.scripts],
+            ['Clients', stats.clients],
+            ['Téléchargements', stats.telechargements],
+            ['Commandes', stats.commandes],
+          ].map(([label, value]) => (
+            <div key={label} className="stat">
+              <div className="stat-val">{Number(value || 0).toLocaleString('fr-FR')}</div>
+              <div className="stat-lbl">{label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="scripts" className="wrap section">
-        {deco ? (
-          <>
-            <Deco style={{ right: -24, top: -36 }} r={10} delay={0.8}><FivemReady /></Deco>
-            <Deco style={{ left: '46%', top: -6 }} r={-12} delay={1.6}><Gift /></Deco>
-          </>
-        ) : null}
+      <section id="scripts" className="wrap section catalog-section">
         {products.length ? (
-          <Catalog categories={categories} cats={products.map((p) => p.category)}>
-            {products.map((p) => (
-              <ProductCard key={p.id} p={p} />
-            ))}
+          <Catalog categories={categories} cats={products.map(p => p.category)}>
+            {products.map(p => <ProductCard key={p.id} p={p} />)}
           </Catalog>
         ) : (
           <>
-            <div className="section-head"><div><div className="eyebrow">Le catalogue</div><h2 className="display">Nos scripts</h2></div></div>
+            <div className="section-head"><div><h2 className="display">Nos scripts</h2><p className="muted section-intro">Découvre nos créations pour ton serveur FiveM.</p></div></div>
             <div className="empty">
               <div className="display" style={{ fontSize: 26 }}>{dbError ? 'Boutique en maintenance' : 'Les scripts arrivent'}</div>
-              <p style={{ margin: '8px 0 0' }}>{dbError ? 'Reviens dans quelques minutes.' : 'Ajoute ton premier script depuis l’admin pour le voir ici.'}</p>
+              <p style={{ margin: '8px 0 0' }}>{dbError ? 'Reviens dans quelques minutes.' : 'Reviens bientôt pour découvrir nos créations.'}</p>
             </div>
           </>
         )}
       </section>
 
-      <section id="etapes" className="wrap section">
-        {deco ? <Deco style={{ right: 40, top: -10 }} r={14} delay={1}><Snowflake /></Deco> : null}
-        <div className="eyebrow">Comment ça marche</div>
-        <h2 className="display" style={{ fontSize: 52, margin: '8px 0 28px' }}>Trois étapes</h2>
-        <div className="steps">
-          {[
-            ['01', 'Choisis ton script', 'Aperçus, framework et version sur chaque fiche.'],
-            ['02', 'Paie par carte', 'Paiement sécurisé par Stripe, directement sur le site.'],
-            ['03', 'Télécharge et ensure', 'Ton lien de téléchargement s’affiche tout de suite, mises à jour comprises.'],
-          ].map(([n, t, d]) => (
-            <div key={n} className="card card-hover step">
-              <div className="n grad-text">{n}</div>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </div>
-          ))}
+      <section id="etapes" className="process-section">
+        <div className="wrap section">
+          <div className="section-head"><div><h2 className="display">Trois étapes, c’est tout.</h2><p className="muted section-intro">De ton choix à ton serveur.</p></div></div>
+          <div className="steps">
+            {steps.map(([title, desc, path], i) => (
+              <div key={title} className="card step">
+                <div className="step-top"><span className="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg></span><span className="step-number">Étape {i+1}</span></div>
+                <h3>{title}</h3><p>{desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {discord ? (
-        <section className="wrap section" style={{ paddingBottom: 72 }}>
+      {discord && (
+        <section className="wrap section support-section">
           <div className="cta">
             <div>
-              <h2 className="display" style={{ fontSize: 40, margin: 0 }}>Une question avant d’acheter ?</h2>
-              <p style={{ margin: '8px 0 0', color: '#EDE9FE', fontSize: 16 }}>On répond nous-mêmes sur le Discord.</p>
+              <h2 className="display">Une question avant d’acheter ?</h2>
+              <p>On répond nous-mêmes sur le Discord.</p>
             </div>
-            <a href={discord} className="btn btn-white" target="_blank" rel="noreferrer">Rejoindre le Discord</a>
+            <a href={discord} className="btn btn-white" target="_blank" rel="noreferrer">Rejoindre le Discord <span aria-hidden="true">↗</span></a>
           </div>
         </section>
-      ) : null}
+      )}
     </>
   );
 }

@@ -22,8 +22,8 @@ export default async function Commande({ params, searchParams }) {
         Commande du {new Date(order.created_at).toLocaleDateString('fr-FR')} · {euros(order.amount_cents)}{order.email ? ` · ${order.email}` : ''}
       </p>
       <div className="card" style={{ padding: 18, margin: '18px 0 24px' }}>
-        <div style={{ fontWeight: 800, color: '#fff', marginBottom: 6 }}>Garde ce lien précieusement</div>
-        <p className="muted" style={{ margin: '0 0 12px', fontSize: 14 }}>C’est ton accès à vie à ces scripts et à leurs mises à jour. Ton code de commande : <b style={{ color: '#fff' }}>{order.token}</b></p>
+        <div style={{ fontWeight: 800, color: 'var(--ink)', marginBottom: 6 }}>Garde ce lien précieusement</div>
+        <p className="muted" style={{ margin: '0 0 12px', fontSize: 14 }}>C’est ton accès à vie à ces scripts et à leurs mises à jour. Ton code de commande : <b style={{ color: 'var(--ink)' }}>{order.token}</b></p>
         <CopyLink />
       </div>
       {refunded ? (
@@ -35,7 +35,7 @@ export default async function Commande({ params, searchParams }) {
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', minWidth: 0 }}>
                 {(it.images || [])[0] ? <img src={it.images[0]} alt="" className="thumb" /> : <span className="thumb" />}
                 <div>
-                  <div style={{ fontWeight: 800, color: '#fff' }}>{it.name}</div>
+                  <div style={{ fontWeight: 800, color: 'var(--ink)' }}>{it.name}</div>
                   <div className="muted" style={{ fontSize: 12 }}>{it.version ? `Version ${it.version}` : ''}</div>
                 </div>
               </div>
