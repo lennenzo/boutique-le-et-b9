@@ -692,9 +692,9 @@ table.t td{padding:12px;border-bottom:1px solid #1A1435;vertical-align:middle}
 .product-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#a99cb7;font-size:11px;font-weight:650}
 .product-framework{border:1px solid #4a365f;background:#20152b;color:#dfc7ff;font-size:10px;font-weight:800;letter-spacing:.025em;padding:3px 7px;border-radius:5px;white-space:nowrap}
 .store .product-grid .product-body h3{font-size:19px;letter-spacing:-.035em;line-height:1.33;margin:0;color:#f7f3fb}
-.store .product-grid .product-description{font-size:13px;line-height:1.55;color:#c2b8cc;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:0;min-height:0}
+.store .product-grid .product-description{font-size:13px;line-height:1.55;color:#c2b8cc;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:0 0 auto;min-height:auto}
 .product-labels{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.store .product-labels .stk{border:0;box-shadow:none;font-size:10px;line-height:1.25;font-weight:750;gap:4px;padding:4px 7px;border-radius:5px}
+.store .product-labels .stk{background:color-mix(in srgb,var(--sticker-bg) 15%,#110d16)!important;color:color-mix(in srgb,var(--sticker-bg) 58%,#fff)!important;border:1px solid color-mix(in srgb,var(--sticker-bg) 34%,#2c2336);box-shadow:none;font-size:10px;line-height:1.25;font-weight:750;gap:4px;padding:4px 7px;border-radius:5px}
 .store .product-labels .stk svg{width:11px;height:11px}
 .store .product-grid .product-foot{margin-top:auto;padding-top:13px;border-top:1px solid #2a2332;display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .product-price{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -761,7 +761,7 @@ table.t td{padding:12px;border-bottom:1px solid #1A1435;vertical-align:middle}
 .store .catalog-split{display:grid;grid-template-columns:minmax(0,382px) minmax(0,1fr);gap:24px;align-items:stretch}
 .store .catalog-split .product-grid{grid-template-columns:minmax(0,1fr)}
 .store .purchase-guide{border-radius:15px;scroll-margin-top:24px;display:flex}
-.purchase-guide-inner{width:100%;padding:24px 28px}
+.purchase-guide-inner{width:100%;padding:24px 28px;display:flex;flex-direction:column;justify-content:center}
 .store .guide-heading{margin-bottom:16px}
 .store .guide-heading h2{font-size:25px}
 .store .guide-heading .section-intro{font-size:13px}
