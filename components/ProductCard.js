@@ -21,7 +21,7 @@ export default function ProductCard({ p }) {
         <div className="product-category">{p.category} <span>·</span> v{p.version}</div>
         <h3><Link href={`/script/${p.slug}`}>{p.name}</Link></h3>
         <p>{p.short_desc}</p>
-        <Link href={`/script/${p.slug}`} className="product-detail">Voir le script <span aria-hidden="true">↗</span></Link>
+        <Link href={`/script/${p.slug}`} className="product-detail">Voir le script <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></Link>
         <div className="product-foot">
           <span className="price">
             {euros(p.price_cents)}
