@@ -60,7 +60,7 @@ export default async function Home() {
                   {img ? <img className="featured-image" src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high" /> : <div className="ph featured-image">Aperçu à venir</div>}
                   <div className="featured-caption">
                     <div><span>APERÇU EN JEU</span><strong>{featured.name}</strong></div>
-                    <div className="feature-arrow" aria-hidden="true">↗</div>
+                    <div className="feature-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
                   </div>
                 </Link>
               ) : (
@@ -125,7 +125,7 @@ export default async function Home() {
               <h2 className="display">Une question avant d’acheter ?</h2>
               <p>On répond nous-mêmes sur le Discord.</p>
             </div>
-            <a href={discord} className="btn btn-white" target="_blank" rel="noreferrer">Rejoindre le Discord <span aria-hidden="true">↗</span></a>
+            <a href={discord} className="btn btn-white" target="_blank" rel="noreferrer">Rejoindre le Discord <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </section>
       )}

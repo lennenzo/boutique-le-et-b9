@@ -387,3 +387,89 @@ table.t td{padding:12px;border-bottom:1px solid #1A1435;vertical-align:middle}
 .garland-foliage{background-size:auto 100%;background-repeat:repeat-x}
 .garland-wire{transform:translateY(7px)}
 @media(max-width:480px){.festive-garland{height:67px;margin-bottom:-23px}.garland-wire{transform:translateY(2px)}}
+/* Give a small launch catalogue a purposefully featured layout without empty columns. */
+.store .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.store .product{max-width:none}
+.store .footer-row{padding-right:210px}
+@media(min-width:850px){
+  .store .product:only-child{display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;grid-column:1/-1}
+  .store .product:only-child .product-img{margin:10px;aspect-ratio:16/9;align-self:center}
+  .store .product:only-child .product-body{padding:28px 32px 28px 17px;justify-content:center;gap:12px}
+  .store .product:only-child h3{font-size:clamp(21px,2.1vw,29px)}
+  .store .product:only-child p{font-size:15px;flex:0;max-width:490px}
+  .store .product:only-child .product-foot{margin-top:11px;padding-top:17px}
+  .store .product:only-child .price{font-size:30px}
+  .store .product:only-child .product-foot .btn{font-size:14px;min-height:46px;padding:0 20px}
+}
+@media(max-width:790px){.store .footer-row{padding-right:24px;padding-bottom:74px}}
+@media(max-width:480px){.store .footer-row{padding-right:14px}}
+
+/* Direction artistique finale : noir PUR, violet intense, lumière de Noël.
+   Les parties violettes sont réservées aux actions, à l'identité et à la vitrine. */
+.store{
+  --bg:#000;--bg2:#0a0610;--card:#080509;--card2:#0d0816;
+  --line:#27173c;--line2:#3c2459;--ink:#fff;--text:#eee8f5;
+  --muted:#c1b5d0;--dim:#a99ab9;--lav:#bd90ff;--lav2:#dfc7ff;
+  --v1:#a66aff;--v2:#7721d6;--green:#77df9c;
+  --grad:linear-gradient(115deg,#6e21d4 0%,#a049ee 100%);
+  background:#000;
+}
+.store .marquee{background:linear-gradient(95deg,#4e1397,#7926cb 60%,#922fe0)}
+.store .announcement-sep{background:#ffd697}
+.store .header{background:#000;border-bottom-color:#251139}
+.store .logo-mark span{background:linear-gradient(135deg,#8c3bef,#5f13bc);box-shadow:0 3px 0 #350970}
+.store .logo-sub{color:#bd91ff}
+.store .pillnav a,.store .pillnav button{color:#c8bbd8}
+.store .pillnav a:hover,.store .pillnav button:hover{background:#1c0e31;color:#ead8ff}
+.store .pillnav .on{background:#281147;color:#f2e4ff}
+.store .cart-btn{background:var(--grad);box-shadow:0 2px 0 #411183}
+.store .cart-btn:hover{background:linear-gradient(115deg,#7b2adb,#b36af5)}
+.garland-foliage{filter:drop-shadow(0 3px 4px #000);background-size:auto 100%}
+.store .hero{background:#000;border-color:#33204a;box-shadow:0 9px 40px #000;border-radius:18px}
+.hero-copy{background:#000}
+.store .chip{background:#290b1a;color:#ffb8bd;border-color:#642741}
+.chip-dot{background:#ff6376}.chip-line{background:#71364b}
+.store .grad-text{background:linear-gradient(95deg,#b38aff 8%,#d183ff 55%,#a342f5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.store .hero-description{color:#c5b8d1}
+.store .btn-primary{background:var(--grad);box-shadow:0 2px 0 #401278}
+.store .btn-primary:hover{background:linear-gradient(115deg,#8735ea,#b766fa);box-shadow:0 4px 13px #9c59f333}
+.store .btn-ghost{background:#0a0611;border-color:var(--line2);color:#f0e7fa}
+.store .btn-ghost:hover{background:#201037;border-color:#9152de;color:#e9d4ff}
+.store .btn-ghost .ico{background:#24113a}
+.store .btn-primary .ico{color:#6a26c1}
+.store .checks svg{color:#6bdd9a}
+.hero-media{background:#5412a7}
+.hero-media::before{background:radial-gradient(ellipse at 88% 6%,#b050fc 0%,transparent 62%),radial-gradient(ellipse at 5% 100%,#2c064e 0%,transparent 72%);opacity:1}
+.hero-media::after{border-color:#ffffff26}
+.featured-link{background:#08040e;border-color:#bc8af5;padding:9px;box-shadow:0 15px 32px #1a00236f}
+.featured-caption{color:#fff}
+.featured-caption span{color:#bd90ff}
+.feature-arrow{background:#281140;color:#d7b7ff}
+.store .stats{background:#08060b;border-color:var(--line)}
+.store .stat-val{color:#c996ff}
+.store .stat-lbl{color:#b4a6c5}
+.store .card{background:var(--card);border-color:var(--line);box-shadow:0 4px 15px #0003}
+.store .card-hover:hover{border-color:#9156d5;box-shadow:0 12px 28px #240a43}
+.store .product-img{background:#120b1a}
+.store .tag{background:#150b24;color:#e2caff;border:1px solid #7b45b6}
+.store .product-category,.store .product-detail{color:#bd91ff}
+.store .product-body h3,.store .price{color:#fff}
+.store .price s{color:#aa9db8}
+.store .empty{background:#08040e;border-color:var(--line2)}
+.process-section{background:#08030e;border-color:#25113f}
+.step-icon{background:linear-gradient(140deg,#301052,#1c082d);color:#d4a9ff}
+.store .cta{background:linear-gradient(105deg,#4c1086,#7521ba 60%,#a04bea);border:1px solid #b072ed}
+.store .cta p{color:#f3e6ff}
+.store .footer{background:#000;border-color:var(--line)}
+.store .help{background:var(--grad);box-shadow:0 4px 20px #340575}
+.store .help:hover{background:#8a38dc}
+.store .input{background:#09050e;color:#eee8f5;border-color:var(--line2)}
+.store .input::placeholder{color:#9e90af}
+.store .row-item{background:#0b0612;border-color:var(--line)}
+.store .badge{background:#281142;color:#ddc1ff}
+.store .badge-off{background:#30121d;color:#ffb2be}
+.store .alert-err{background:#260911;color:#ffbdc7;border-color:#6f2542}
+.store .alert-ok{background:#082116;color:#b0efca;border-color:#20583a}
+.store .thumb{background:#201032}
+.store .ph{background:#190c2a;color:#cbb3e3}
+.store .featured-image.ph{background:#301250;color:#f6eafa}
