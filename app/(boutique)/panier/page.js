@@ -57,10 +57,11 @@ export default function Panier() {
               <div className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Total TTC</div>
               <div className="price" style={{ fontSize: 34 }}>{euros(total)}</div>
             </div>
-            <button type="button" className="btn btn-primary btn-round" onClick={payer} disabled={busy}>
+            <button type="button" className="btn btn-primary btn-round" onClick={payer} disabled={busy || total < 50}>
               {busy ? 'Redirection…' : 'Payer par carte'} <span className="ico">→</span>
             </button>
           </div>
+          {total < 50 ? <div className="alert alert-err" style={{ marginTop: 14 }}>Le paiement par carte demande un panier d’au moins 0,50 € (règle de Stripe). Ajoute un autre script pour continuer.</div> : null}
           {err ? <div className="alert alert-err" style={{ marginTop: 14 }}>{err}</div> : null}
           <p className="muted" style={{ fontSize: 12, margin: '14px 0 0' }}>Paiement sécurisé par Stripe. Les prix sont vérifiés au moment du paiement. Codes promo acceptés sur la page de paiement.</p>
         </div>

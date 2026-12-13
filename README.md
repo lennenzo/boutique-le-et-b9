@@ -43,7 +43,9 @@ Projet Vercel > **Settings > Environment Variables** :
 | `ADMIN_USERS` | `b9r:motdepasse1,lennenzo:motdepasse2` (vos identifiants admin) |
 | `ADMIN_SECRET` | une longue phrase au hasard (32 caractères ou plus) |
 | `SITE_URL` | `https://TON-SITE.vercel.app` (ou ton nom de domaine), sans `/` à la fin |
-| `NEXT_PUBLIC_DISCORD_URL` | lien d’invitation du Discord support (facultatif : sans lui, les boutons Discord sont cachés) |
+| `NEXT_PUBLIC_DISCORD_URL` | lien d’invitation du Discord (facultatif, par défaut https://discord.gg/m9pXzKJ8Br) |
+| `DISCORD_WEBHOOK_CATALOGUE` | URL du webhook du salon catalogue (facultatif) |
+| `DISCORD_WEBHOOK_VENTES` | URL du webhook du salon staff des ventes (facultatif) |
 
 Puis **Deployments > ⋯ > Redeploy** pour prendre les variables en compte.
 
@@ -65,6 +67,11 @@ Vercel > Settings > **Domains** > ajoute ton domaine et suis les instructions DN
 - **Remboursement** : depuis Stripe ; la commande passe en « Remboursée » et les téléchargements sont coupés.
 - **Supprimer un script déjà vendu** : il est seulement masqué, pour que les acheteurs gardent leur téléchargement.
 - **Fichiers** : les zips sont stockés avec un nom aléatoire impossible à deviner et ne sont jamais affichés sur le site ; le lien n’est donné qu’après achat.
+
+## Liaison avec le Discord
+Sur Discord : *Paramètres du salon > Intégrations > Webhooks > Nouveau webhook > Copier l’URL du webhook*, puis colle-la dans la variable Vercel correspondante et Redeploy.
+- **Salon catalogue** (`DISCORD_WEBHOOK_CATALOGUE`) : chaque script publié dans l’admin y est posté (image, prix, framework, bouton d’achat). Modifier le script met le message à jour ; le masquer ou le supprimer retire le message. Bouton « Republier tout le catalogue » sur le tableau de bord.
+- **Salon ventes** (`DISCORD_WEBHOOK_VENTES`, à garder privé staff) : chaque vente y est annoncée (montant, scripts, e-mail masqué, lien de la commande).
 
 ## À compléter avant d’ouvrir
 - La page `/cgv` (identité du vendeur, licence, remboursements) : fichier `app/(boutique)/cgv/page.js`.

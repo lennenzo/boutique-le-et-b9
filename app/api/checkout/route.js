@@ -15,6 +15,11 @@ export async function POST(req) {
                                WHERE id IN ${sql(ids)} AND visible = TRUE AND price_cents > 0`;
     if (!products.length) return NextResponse.json({ error: 'Ces scripts ne sont plus disponibles' }, { status: 400 });
 
+    const total = products.reduce((t, p) => t + p.price_cents, 0);
+    if (total < 50) {
+      return NextResponse.json({ error: 'Le paiement par carte demande un panier d’au moins 0,50 €. Ajoute un autre script pour continuer.' }, { status: 400 });
+    }
+
     const base = siteUrl();
     const session = await stripe().checkout.sessions.create({
       mode: 'payment',
@@ -39,6 +44,9 @@ export async function POST(req) {
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error('[store_b9r] checkout :', e);
+    if (e?.type === 'StripeInvalidRequestError' && /amount/i.test(e.message || '')) {
+      return NextResponse.json({ error: 'Montant refusé par Stripe (minimum 0,50 € par paiement).' }, { status: 400 });
+    }
     return NextResponse.json({ error: 'Le paiement est momentanément indisponible.' }, { status: 500 });
   }
 }

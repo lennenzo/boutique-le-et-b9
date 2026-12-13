@@ -20,7 +20,7 @@ export default async function Home() {
   }
   const imgs = products.flatMap((p) => (p.images || []).slice(0, 1)).slice(0, 3);
   const categories = [...new Set(products.map((p) => p.category).filter(Boolean))];
-  const discord = process.env.NEXT_PUBLIC_DISCORD_URL;
+  const discord = process.env.NEXT_PUBLIC_DISCORD_URL || 'https://discord.gg/m9pXzKJ8Br';
 
   return (
     <>

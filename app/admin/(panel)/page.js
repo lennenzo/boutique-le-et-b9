@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { sql, ensureSchema } from '@/lib/db';
 import { euros } from '@/lib/format';
+import DiscordSync from '@/components/admin/DiscordSync';
 
 export default async function Dashboard() {
   await ensureSchema();
@@ -17,7 +18,8 @@ export default async function Dashboard() {
     ['Stripe (webhook)', !!process.env.STRIPE_WEBHOOK_SECRET],
     ['Stockage des fichiers (Blob)', !!process.env.BLOB_READ_WRITE_TOKEN],
     ['Adresse du site (SITE_URL)', !!process.env.SITE_URL],
-    ['Lien Discord', !!process.env.NEXT_PUBLIC_DISCORD_URL],
+    ['Discord : salon catalogue', !!process.env.DISCORD_WEBHOOK_CATALOGUE],
+    ['Discord : salon ventes', !!process.env.DISCORD_WEBHOOK_VENTES],
   ];
   return (
     <>
@@ -52,6 +54,7 @@ export default async function Dashboard() {
               <span>{l}</span><span style={{ color: ok ? '#86EFAC' : '#FDA4AF', fontWeight: 800 }}>{ok ? 'OK' : 'À régler'}</span>
             </div>
           ))}
+          {process.env.DISCORD_WEBHOOK_CATALOGUE ? <DiscordSync /> : null}
         </section>
       </div>
     </>

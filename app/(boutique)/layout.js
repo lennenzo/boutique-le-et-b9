@@ -12,7 +12,7 @@ const MSG = [
 ];
 
 export default function BoutiqueLayout({ children }) {
-  const discord = process.env.NEXT_PUBLIC_DISCORD_URL;
+  const discord = process.env.NEXT_PUBLIC_DISCORD_URL || 'https://discord.gg/m9pXzKJ8Br';
   const track = [...MSG, ...MSG];
   return (
     <CartProvider>

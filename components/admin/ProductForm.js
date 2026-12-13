@@ -85,7 +85,7 @@ export default function ProductForm({ product }) {
       <label className="field">Description courte<textarea className="input" rows={2} value={f.short_desc} onChange={set('short_desc')} placeholder="Ce que fait le script, en deux lignes" maxLength={300} /></label>
       <label className="field">Description complète (fiche du script)<textarea className="input" rows={6} value={f.description} onChange={set('description')} placeholder={'Fonctionnalités, dépendances, installation…'} /></label>
       <div className="grid2">
-        <label className="field">Prix (€) *<input className="input" inputMode="decimal" value={f.price} onChange={set('price')} placeholder="0,00" required /></label>
+        <label className="field">Prix (€) *<input className="input" inputMode="decimal" value={f.price} onChange={set('price')} placeholder="0,01 minimum" required /></label>
         <label className="field">Prix barré (promo)<input className="input" inputMode="decimal" value={f.compare} onChange={set('compare')} placeholder="optionnel" /></label>
         <label className="field">Framework<select className="input" value={f.framework} onChange={set('framework')}>{FWS.map((x) => <option key={x}>{x}</option>)}</select></label>
         <label className="field">Catégorie<select className="input" value={f.category} onChange={set('category')}>{CATS.map((x) => <option key={x}>{x}</option>)}</select></label>
