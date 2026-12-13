@@ -779,3 +779,26 @@ table.t td{padding:12px;border-bottom:1px solid #1A1435;vertical-align:middle}
   .store .catalog-split .product{max-width:382px}
   .purchase-guide-inner{padding:20px}
 }
+
+/* Dégradé du fond réel de la boutique : trois nappes violettes sur le noir.
+   Le fond n'est pas gris et les cartes gardent leur finition mate. */
+.store{
+  background:#000;
+}
+.store main{
+  background:
+    radial-gradient(ellipse 78% 650px at 100% 215px, #45147c 0%, #260942 39%, transparent 79%),
+    radial-gradient(ellipse 86% 680px at 0% 870px, #390d68 0%, #21053f 43%, transparent 82%),
+    radial-gradient(ellipse 78% 540px at 100% 100%, #351064 0%, #1b0535 39%, transparent 79%),
+    linear-gradient(135deg,#000 0%,#090011 27%,#07000b 54%,#000 78%);
+  background-color:#000;
+}
+@media(max-width:790px){
+  .store main{
+    background:
+      radial-gradient(ellipse 110% 590px at 100% 300px,#43147b 0%,#24083e 42%,transparent 83%),
+      radial-gradient(ellipse 115% 720px at 0% 52%,#3b116c 0%,#21083e 44%,transparent 83%),
+      radial-gradient(ellipse 110% 530px at 100% 100%,#351064 0%,#18062f 46%,transparent 83%),
+      #000;
+  }
+}
