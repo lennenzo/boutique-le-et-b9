@@ -48,33 +48,18 @@ export function Icicles() {
 }
 
 export function Garland() {
-  const cols = ['#FB7185', '#FCD34D', '#86EFAC', '#93C5FD'];
-  const seg = 1440 / 4;
-  const paths = [];
-  const bulbs = [];
-  let k = 0;
-  for (let s = 0; s < 4; s++) {
-    const x0 = s * seg;
-    const x1 = x0 + seg;
-    const cx = x0 + seg / 2;
-    paths.push(`M${x0},2 Q${cx},34 ${x1},2`);
-    for (let j = 1; j < 6; j++) {
-      const t = j / 6;
-      const bx = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1;
-      const by = (1 - t) ** 2 * 2 + 2 * (1 - t) * t * 34 + t * t * 2;
-      const c = cols[k % 4];
-      bulbs.push(
-        <ellipse key={k} cx={Math.round(bx)} cy={Math.round(by + 5)} rx="3.2" ry="4.6" fill={c}
-          style={{ animation: `b9rBlink 2.4s ease-in-out ${((k % 3) * 0.6).toFixed(1)}s infinite` }} />
-      );
-      k++;
-    }
-  }
   return (
-    <svg aria-hidden="true" viewBox="0 0 1440 30" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 26, marginTop: -2 }}>
-      <path d={paths.join(' ')} stroke="#3A2E66" strokeWidth="1.5" fill="none" />
-      {bulbs}
-    </svg>
+    <div className="festive-garland" aria-hidden="true">
+      <div className="garland-foliage" />
+      <div className="garland-wire">
+        {Array.from({ length: 32 }, (_, i) => {
+          const x = (i + .5) / 32 * 100;
+          const y = 13 + Math.sin((x % 25) / 25 * Math.PI) * 17;
+          const color = ['#fff0b3', '#ffe2a0', '#ff7878', '#fff7d8'][i % 4];
+          return <i key={i} style={{ left: `${x}%`, top: `${y}px`, '--light': color, animationDelay: `${(i % 7) * -.43}s` }} />;
+        })}
+      </div>
+    </div>
   );
 }
 

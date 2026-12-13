@@ -44,7 +44,7 @@ export default function Panier() {
             <div key={x.id} className="row-item">
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', minWidth: 0 }}>
                 {x.image ? <img src={x.image} alt="" className="thumb" /> : <span className="thumb" />}
-                <Link href={`/script/${x.slug}`} style={{ fontWeight: 800, color: '#fff' }}>{x.name}</Link>
+                <Link href={`/script/${x.slug}`} style={{ fontWeight: 800, color: 'var(--ink)' }}>{x.name}</Link>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                 <span className="price" style={{ fontSize: 20 }}>{euros(x.price_cents)}</span>
@@ -52,7 +52,7 @@ export default function Panier() {
               </div>
             </div>
           ))}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'center', marginTop: 22, paddingTop: 18, borderTop: '1px solid #241C42' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'center', marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--line)' }}>
             <div>
               <div className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Total TTC</div>
               <div className="price" style={{ fontSize: 34 }}>{euros(total)}</div>

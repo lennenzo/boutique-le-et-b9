@@ -3,31 +3,28 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { useCart } from './CartProvider';
-import { Icicles, Garland } from './Decor';
+import { Garland } from './Decor';
 
-export default function Header() {
+export default function Header({ festive = true }) {
   const path = usePathname();
   const { items } = useCart();
-  const on = (p) => (path === p ? 'on' : undefined);
+  const on = (p) => path === p ? 'on' : undefined;
   return (
     <header className="header">
       <div className="wrap header-row">
-        <Logo />
+        <Logo festive={festive} />
         <nav className="pillnav" aria-label="Navigation principale">
           <Link href="/" className={on('/')}>Accueil</Link>
           <Link href="/#scripts">Scripts</Link>
           <Link href="/#etapes">Comment ça marche</Link>
-          <Link href="/compte" className={on('/compte')}>
-            <span className="dot" aria-hidden="true" />
-            Mes achats
-          </Link>
+          <Link href="/compte" className={on('/compte')}>Mes achats</Link>
         </nav>
-        <Link href="/panier" className="cart-btn">
-          Panier <span className="cart-count">{items.length}</span>
+        <Link href="/panier" className="cart-btn" aria-label={`Panier : ${items.length} script(s)`}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 8.5h15l1 12h-17l1-12zM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          <span>Panier</span><span className="cart-count">{items.length}</span>
         </Link>
       </div>
-      <Icicles />
-      <Garland />
+      {festive && <Garland />}
     </header>
   );
 }

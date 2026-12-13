@@ -18,8 +18,10 @@ export default function ProductCard({ p }) {
         <StickerStack list={productStickers(p)} />
       </Link>
       <div className="product-body">
+        <div className="product-category">{p.category} <span>·</span> v{p.version}</div>
         <h3><Link href={`/script/${p.slug}`}>{p.name}</Link></h3>
         <p>{p.short_desc}</p>
+        <Link href={`/script/${p.slug}`} className="product-detail">Voir le script <span aria-hidden="true">↗</span></Link>
         <div className="product-foot">
           <span className="price">
             {euros(p.price_cents)}

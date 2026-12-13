@@ -7,7 +7,7 @@ export default function DecoToggle({ initial }) {
   const [pending, start] = useTransition();
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '12px 0 0' }}>
-      <span style={{ fontSize: 14 }}>Stickers déco de Noël sur l’accueil</span>
+      <span style={{ fontSize: 14 }}>Décoration de Noël de la boutique</span>
       <button type="button" className={on ? 'badge' : 'badge badge-off'} style={{ border: 0, cursor: 'pointer', minHeight: 32 }} disabled={pending}
         onClick={() => start(async () => setOn((await toggleDeco()).on))}>
         {on ? 'Affichés' : 'Masqués'}
