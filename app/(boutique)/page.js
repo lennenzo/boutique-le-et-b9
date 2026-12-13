@@ -15,6 +15,29 @@ const steps = [
   ['Télécharge et ensure', 'Ton lien de téléchargement est disponible après le paiement. Les mises à jour sont incluses.', 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'],
 ];
 
+
+function PurchaseSteps({ festive, compact = false }) {
+  return (
+    <section id="etapes" className={compact ? 'purchase-guide card' : 'process-section'}>
+      <div className={compact ? 'purchase-guide-inner' : 'wrap section'}>
+        <div className={compact ? 'section-head guide-heading' : `section-head process-heading${festive ? ' process-festive' : ''}`}>
+          {!compact && festive && <img className="process-branch process-branch-left" src="/images/noel-corner-left.webp" alt="" aria-hidden="true" loading="lazy" />}
+          <div><h2 className="display">{compact ? 'Comment ça marche ?' : 'Trois étapes, c’est tout.'}</h2><p className="muted section-intro">De ton choix à ton serveur.</p></div>
+          {!compact && festive && <img className="process-branch process-branch-right" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" loading="lazy" />}
+        </div>
+        <div className="steps">
+          {steps.map(([title, desc, path], i) => (
+            <div key={title} className="card step">
+              <div className="step-top"><span className="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg></span><span className="step-number">Étape {i+1}</span></div>
+              <div className="guide-step-text"><h3>{title}</h3><p>{desc}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default async function Home() {
   let products = [];
   let stats = { scripts: 0, clients: 0, commandes: 0, telechargements: 0 };
@@ -75,7 +98,7 @@ export default async function Home() {
 
       <section id="scripts" className="wrap section catalog-section">
         {products.length ? (
-          <Catalog categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, price_cents: p.price_cents }))} festive={festive}>
+          <Catalog categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, price_cents: p.price_cents }))} festive={festive} guide={products.length === 1 ? <PurchaseSteps festive={festive} compact /> : null}>
             {products.map(p => <ProductCard key={p.id} p={p} />)}
           </Catalog>
         ) : (
@@ -89,23 +112,7 @@ export default async function Home() {
         )}
       </section>
 
-      <section id="etapes" className="process-section">
-        <div className="wrap section">
-          <div className={`section-head process-heading${festive ? ' process-festive' : ''}`}>
-            {festive && <img className="process-branch process-branch-left" src="/images/noel-corner-left.webp" alt="" aria-hidden="true" loading="lazy" />}
-            <div><h2 className="display">Trois étapes, c’est tout.</h2><p className="muted section-intro">De ton choix à ton serveur.</p></div>
-            {festive && <img className="process-branch process-branch-right" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" loading="lazy" />}
-          </div>
-          <div className="steps">
-            {steps.map(([title, desc, path], i) => (
-              <div key={title} className="card step">
-                <div className="step-top"><span className="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg></span><span className="step-number">Étape {i+1}</span></div>
-                <h3>{title}</h3><p>{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {products.length !== 1 && <PurchaseSteps festive={festive} />}
 
       <section className="wrap metrics-section" aria-label="Statistiques de la boutique">
         <div className="stats">

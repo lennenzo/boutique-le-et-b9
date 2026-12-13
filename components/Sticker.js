@@ -23,8 +23,8 @@ export function StickerIcon({ name, color }) {
 // Un sticker : contour blanc épais, ombre, légèrement penché ; il remue au survol.
 export default function Sticker({ s, tilt = 0, size = 'sm' }) {
   return (
-    <span className={`stk stk-${size}`} style={{ background: s.bg, color: s.fg, '--r': `${tilt}deg` }}>
-      <StickerIcon name={s.icon} color={s.fg} />
+    <span className={`stk stk-${size}`} style={{ background: s.bg, color: s.fg, '--sticker-bg': s.bg, '--r': `${tilt}deg` }}>
+      <StickerIcon name={s.icon} color="currentColor" />
       {s.label}
     </span>
   );

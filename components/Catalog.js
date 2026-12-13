@@ -2,7 +2,7 @@
 import { useState, Children } from 'react';
 
 // Les cartes restent côté serveur ; seules les données publiques nécessaires au tri passent au client.
-export default function Catalog({ categories, items, festive, children }) {
+export default function Catalog({ categories, items, festive, guide, children }) {
   const [tab, setTab] = useState('Tous');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('recommended');
@@ -22,7 +22,7 @@ export default function Catalog({ categories, items, festive, children }) {
       <div className="section-head catalog-heading">
         <div>
           <h2 className="display">Nos scripts</h2>
-          <p className="muted section-intro">Découvre nos créations pour ton serveur FiveM.</p>
+          <p className="muted section-intro">{items.length} script{items.length !== 1 ? "s" : ""} disponible{items.length !== 1 ? "s" : ""} pour ton serveur FiveM.</p>
         </div>
         {festive && <img className="catalog-holiday-gifts" src="/images/noel-gifts.webp" alt="" aria-hidden="true" loading="lazy" />}
       </div>
@@ -42,7 +42,13 @@ export default function Catalog({ categories, items, festive, children }) {
           <span className="catalog-results" aria-live="polite">{rows.length} script{rows.length !== 1 ? 's' : ''}</span>
         </div>
       )}
-      {rows.length ? <div className="grid">{rows.map(row => row.card)}</div> : <div className="empty">Aucun script ne correspond à ta recherche. <button className="btn btn-ghost" onClick={() => {setQuery(''); setTab('Tous')}}>Réinitialiser</button></div>}
+      {rows.length ? (
+        <div className={guide ? "catalog-split" : undefined}>
+          <div className="grid product-grid">{rows.map(row => row.card)}</div>
+          {guide}
+        </div>
+      ) : <div className="empty">Aucun script ne correspond à ta recherche. <button className="btn btn-ghost" onClick={() => {setQuery(''); setTab('Tous')}}>Réinitialiser</button></div>}
+
     </>
   );
 }
