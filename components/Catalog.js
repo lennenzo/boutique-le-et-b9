@@ -18,6 +18,7 @@ const icons = {
   'Illégal': 'M12 3v18M4 7h16M8 7l-4 7h8L8 7zM16 7l-4 7h8l-4-7z',
   'Interface & HUD': 'M3 4h18v16H3zM3 8h18M7 12h4v4H7zM14 12h3M14 16h3',
   Mapping: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15',
+  'Téléphone & Radio': 'M7 3h10v18H7zM10 6h4M11 18h2M3 8v5M21 8v5',
   'Discord & Logs': 'M4 4h16v12H8l-4 4V4zM8 8h8M8 12h5',
   Pack: 'M12 3l9 5v9l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v9M7.5 5.5l9 5',
 };

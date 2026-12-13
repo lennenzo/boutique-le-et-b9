@@ -831,7 +831,7 @@ table.t td{padding:12px;border-bottom:1px solid #1A1435;vertical-align:middle}
 .store .featured-price .price-before{font-size:12px}
 .store .featured-price .discount-pill{background:#f7dbaf;border:1px solid #e5b86c;color:#482711;font-size:12px;min-height:24px;padding:4px 9px}
 .featured-saving{font-size:11px;display:block;color:#f3d9b4;margin-top:6px}
-.store .all-offers-link{font-size:11px;font-weight:800;color:#fff3d9}
+.store .all-offers-link{font-size:11px;font-weight:800;color:#fff3d9;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .store .all-offers-link:hover{text-decoration:underline;color:#fff}
 .store .catalog-explorer{position:relative;overflow:hidden;background:#0c0911e8;border:1px solid #52366f;border-radius:14px;padding:16px 18px 18px;margin-bottom:22px;box-shadow:0 7px 22px #0003}
 .store-festive .catalog-explorer{padding-top:36px}
