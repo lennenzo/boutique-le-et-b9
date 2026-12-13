@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { listProducts, getPublicStats, getSetting } from '@/lib/db';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
+import ProductPrice from '@/components/ProductPrice';
+import { euros } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +40,10 @@ function PurchaseSteps({ festive, compact = false }) {
   );
 }
 
-export default async function Home() {
+export default async function Home({ searchParams }) {
+  const params = await searchParams;
+  const initialQuery = typeof params?.q === 'string' ? params.q.slice(0,150) : '';
+  const initialPromo = params?.offres === '1';
   let products = [];
   let stats = { scripts: 0, clients: 0, commandes: 0, telechargements: 0 };
   let dbError = false;
@@ -49,7 +54,11 @@ export default async function Home() {
     console.error('[store_b9r] base de données indisponible :', e.message);
     dbError = true;
   }
-  const featured = products.find(p => (p.images || []).length) || products[0];
+  const offers = products.filter(p => Number(p.compare_cents) > Number(p.price_cents) && Number(p.price_cents) > 0)
+    .sort((a,b) => (1-b.price_cents/b.compare_cents) - (1-a.price_cents/a.compare_cents));
+  const featured = offers[0] || products.find(p => (p.images || []).length) || products[0];
+  const hasOffer = offers.length > 0;
+  const saved = hasOffer ? featured.compare_cents - featured.price_cents : 0;
   const img = featured?.images?.[0];
   const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
   const discord = process.env.NEXT_PUBLIC_DISCORD_URL || 'https://discord.gg/m9pXzKJ8Br';
@@ -60,12 +69,12 @@ export default async function Home() {
         <div className="hero">
           <div className="hero-copy">
             {festive && <img className="hero-holiday-branch" src="/images/noel-corner-right.webp" alt="" aria-hidden="true" fetchPriority="high" />}
-            {festive && <div className="chip"><span className="chip-dot" /> Édition de Noël <span className="chip-line" /> Offres de fin d’année</div>}
+            {festive && <div className="chip"><span className="chip-dot" /> Édition de Noël {hasOffer && <><span className="chip-line" /> Offres de fin d’année</>}</div>}
             <h1 className="display">Scripts FiveM,<br /><span className="grad-text">prêts à l’emploi.</span></h1>
             <p className="hero-description">Faits et testés sur nos propres serveurs par B9R &amp; Lennenzo. Tu paies, tu télécharges, tu ensure.</p>
             <div className="hero-actions">
               <a href="#scripts" className="btn btn-primary">Découvrir les scripts <span aria-hidden="true">→</span></a>
-              <Link href="/compte" className="btn btn-ghost">Mes achats</Link>
+              {hasOffer ? <Link href="/?offres=1#scripts" className="btn btn-ghost hero-promo-link"><span aria-hidden="true">%</span> Voir les promotions</Link> : <Link href="/compte" className="btn btn-ghost">Mes achats</Link>}
             </div>
             <div className="checks">
               <span><Check />Paiement sécurisé</span>
@@ -73,9 +82,10 @@ export default async function Home() {
               <span><Check />Config en français</span>
             </div>
           </div>
-          <div className="hero-media">
+          <div id={hasOffer ? "promotions" : undefined} className={`hero-media${hasOffer ? " hero-offer" : ""}`}>
+            {festive && hasOffer && <img src="/images/noel-corner-left.webp" className="promo-holiday-branch" alt="" aria-hidden="true" fetchPriority="high" />}
             <div className="hero-media-top">
-              <div className="hero-media-label">B9R &amp; LENNENZO <span>·</span> FIVEM</div>
+              <div className="hero-media-label">{hasOffer ? <span className="offer-label">{festive ? "Offres de Noël" : "Promotion en vedette"}</span> : <>B9R &amp; LENNENZO <span>·</span> FIVEM</>}</div>
               <span className="hero-live"><i/> Testé sur nos serveurs</span>
             </div>
             <div className="showcase">
@@ -83,33 +93,24 @@ export default async function Home() {
                 <Link href={`/script/${featured.slug}`} className="featured-link" aria-label={`Découvrir ${featured.name}`}>
                   {img ? <img className="featured-image" src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high" /> : <div className="ph featured-image">Aperçu à venir</div>}
                   <div className="featured-caption">
-                    <div><span>APERÇU EN JEU</span><strong>{featured.name}</strong></div>
+                    <div><span>{hasOffer ? "SCRIPT EN PROMOTION" : "APERÇU EN JEU"}</span><strong>{featured.name}</strong></div>
                     <div className="feature-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
                   </div>
+                  {hasOffer && <div className="featured-price-wrap"><ProductPrice product={featured} className="featured-price" /><span className="featured-saving">Économise {euros(saved)}</span></div>}
                 </Link>
               ) : (
                 <div className="show-empty"><span className="code-mark">{'{ }'}</span><strong>Scripts FiveM</strong><span>Les aperçus seront bientôt disponibles.</span></div>
               )}
             </div>
-            <div className="media-footer"><span><i /> Scripts développés par nos soins</span><span>FiveM Ready</span></div>
+            <div className="media-footer"><span><i /> Scripts développés par nos soins</span>{hasOffer ? <Link href="/?offres=1#scripts" className="all-offers-link">Toutes les promos ({offers.length}) <span aria-hidden="true">→</span></Link> : <span>FiveM Ready</span>}</div>
           </div>
         </div>
       </section>
 
       <section id="scripts" className="wrap section catalog-section">
-        {products.length ? (
-          <Catalog categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, price_cents: p.price_cents }))} festive={festive} guide={products.length === 1 ? <PurchaseSteps festive={festive} compact /> : null}>
-            {products.map(p => <ProductCard key={p.id} p={p} />)}
-          </Catalog>
-        ) : (
-          <>
-            <div className="section-head catalog-heading"><div><h2 className="display">Nos scripts</h2><p className="muted section-intro">Découvre nos créations pour ton serveur FiveM.</p></div>{festive && <img className="catalog-holiday-gifts" src="/images/noel-gifts.webp" alt="" aria-hidden="true" loading="lazy" />}</div>
-            <div className="empty">
-              <div className="display" style={{ fontSize: 26 }}>{dbError ? 'Boutique en maintenance' : 'Les scripts arrivent'}</div>
-              <p style={{ margin: '8px 0 0' }}>{dbError ? 'Reviens dans quelques minutes.' : 'Reviens bientôt pour découvrir nos créations.'}</p>
-            </div>
-          </>
-        )}
+        <Catalog key={`${initialQuery}-${initialPromo}`} categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, resource: p.resource, price_cents: p.price_cents, compare_cents: p.compare_cents }))} festive={festive} guide={products.length === 1 ? <PurchaseSteps festive={festive} compact /> : null} initialQuery={initialQuery} initialPromo={initialPromo} dbError={dbError}>
+          {products.map(p => <ProductCard key={p.id} p={p} />)}
+        </Catalog>
       </section>
 
       {products.length !== 1 && <PurchaseSteps festive={festive} />}
