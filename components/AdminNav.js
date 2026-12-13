@@ -1,28 +1,23 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import AdminIcon from './admin/AdminIcon';
 
-const GROUPS = [
-  ['BOUTIQUE', [['/admin', 'Tableau de bord'], ['/admin/articles', 'Articles']]],
-  ['VENTES', [['/admin/commandes', 'Commandes']]],
+const links = [
+  ['/admin', 'Tableau de bord', 'dashboard'],
+  ['/admin/articles', 'Scripts', 'box'],
+  ['/admin/commandes', 'Commandes', 'receipt'],
 ];
-
 export default function AdminNav() {
   const path = usePathname();
-  const on = (h) => (h === '/admin' ? path === '/admin' : path.startsWith(h));
-  return (
-    <nav>
-      {GROUPS.map(([g, links]) => (
-        <div key={g} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <div className="grp">{g}</div>
-          {links.map(([h, l]) => (
-            <Link key={h} href={h} className={on(h) ? 'on' : undefined}>{l}</Link>
-          ))}
-        </div>
-      ))}
-      <div className="grp">RACCOURCIS</div>
-      <a href="https://dashboard.stripe.com/coupons" target="_blank" rel="noreferrer">Codes promo (Stripe) ↗</a>
-      <a href="https://dashboard.stripe.com/payments" target="_blank" rel="noreferrer">Paiements (Stripe) ↗</a>
-    </nav>
-  );
+  return <nav aria-label="Navigation admin" className="admin-nav">
+    <span className="admin-nav-label">Gestion</span>
+    {links.map(([href,label,icon]) => {
+      const on = href === '/admin' ? path === href : path.startsWith(href);
+      return <Link key={href} href={href} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined}><AdminIcon name={icon}/><span>{label}</span></Link>;
+    })}
+    <span className="admin-nav-label admin-nav-stripe">Stripe</span>
+    <a href="https://dashboard.stripe.com/coupons" target="_blank" rel="noreferrer"><AdminIcon name="tag"/><span>Codes promo</span><AdminIcon name="external" size={13}/></a>
+    <a href="https://dashboard.stripe.com/payments" target="_blank" rel="noreferrer"><AdminIcon name="card"/><span>Paiements</span><AdminIcon name="external" size={13}/></a>
+  </nav>;
 }

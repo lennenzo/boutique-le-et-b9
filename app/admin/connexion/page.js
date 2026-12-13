@@ -8,10 +8,10 @@ export const metadata = { title: 'Connexion admin', robots: { index: false } };
 
 export default function Connexion() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-      <div className="card" style={{ width: '100%', maxWidth: 420, padding: 30 }}>
-        <Logo sub="ADMIN" />
-        <h1 className="display" style={{ fontSize: 34, margin: '26px 0 18px' }}>Connexion</h1>
+    <div className="admin-login">
+      <div className="card admin-login-card">
+        <Logo sub="ADMINISTRATION" festive={false} />
+        <h1>Connexion</h1><p className="muted">Accède à la gestion de ta boutique.</p>
         {configProblems().length ? (
           <div className="alert alert-err" style={{ marginBottom: 16, lineHeight: 1.6 }}>
             Configuration Vercel incomplète (Settings &gt; Environment Variables, puis Redeploy) :

@@ -3,6 +3,7 @@ import { ensureSchema } from '@/lib/db';
 import { logout } from '@/lib/actions';
 import Logo from '@/components/Logo';
 import AdminNav from '@/components/AdminNav';
+import AdminIcon from '@/components/admin/AdminIcon';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin', robots: { index: false } };
@@ -18,12 +19,13 @@ export default async function AdminLayout({ children }) {
   return (
     <div className="admin">
       <aside className="admin-side">
-        <Logo sub="ADMIN" href="/admin" />
+        <Logo sub="ADMINISTRATION" href="/admin" festive={false} />
         <AdminNav />
-        <form action={logout} style={{ marginTop: 'auto', padding: '0 4px' }}>
-          <div className="muted" style={{ fontSize: 12, marginBottom: 8 }}>Connecté : <b style={{ color: '#fff' }}>{user}</b></div>
-          <button className="btn btn-ghost btn-sm" type="submit">Se déconnecter</button>
-        </form>
+        <div className="admin-side-bottom">
+          <a className="admin-shop-link" href="/" target="_blank" rel="noreferrer"><AdminIcon name="external"/> Voir la boutique</a>
+          <div className="admin-profile"><span className="admin-avatar">{String(user).slice(0,1).toUpperCase()}</span><div><strong>{user}</strong><small>Administrateur</small></div></div>
+          <form action={logout}><button className="admin-logout" type="submit"><AdminIcon name="exit" size={17}/> Se déconnecter</button></form>
+        </div>
       </aside>
       <main className="admin-main">
         {dbError ? (

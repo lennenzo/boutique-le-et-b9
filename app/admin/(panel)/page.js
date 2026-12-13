@@ -3,6 +3,7 @@ import { sql, ensureSchema, getSetting } from '@/lib/db';
 import DecoToggle from '@/components/admin/DecoToggle';
 import { euros } from '@/lib/format';
 import DiscordSync from '@/components/admin/DiscordSync';
+import AdminIcon from '@/components/admin/AdminIcon';
 
 export default async function Dashboard() {
   await ensureSchema();
@@ -11,54 +12,40 @@ export default async function Dashboard() {
     (SELECT count(*) FROM store_b9r_orders WHERE status='payee')::int AS commandes,
     (SELECT count(DISTINCT lower(email)) FROM store_b9r_orders WHERE status='payee')::int AS clients,
     (SELECT count(*) FROM store_b9r_products WHERE visible)::int AS scripts`;
-  const recent = await sql`SELECT o.*, (SELECT string_agg(name, ', ') FROM store_b9r_order_items WHERE order_id=o.id) AS produits
-                           FROM store_b9r_orders o ORDER BY created_at DESC LIMIT 8`;
+  const recent = await sql`SELECT o.*, (SELECT string_agg(name, ', ') FROM store_b9r_order_items WHERE order_id=o.id) AS produits FROM store_b9r_orders o ORDER BY created_at DESC LIMIT 8`;
   const checks = [
     ['Base de données', true],
-    ['Stripe (clé secrète)', !!process.env.STRIPE_SECRET_KEY],
-    ['Stripe (webhook)', !!process.env.STRIPE_WEBHOOK_SECRET],
-    ['Stockage des fichiers (Blob)', !!process.env.BLOB_READ_WRITE_TOKEN],
-    ['Adresse du site (SITE_URL)', !!process.env.SITE_URL],
-    ['Discord : salon catalogue', !!process.env.DISCORD_WEBHOOK_CATALOGUE],
-    ['Discord : salon ventes', !!process.env.DISCORD_WEBHOOK_VENTES],
+    ['Stripe · Paiements', !!process.env.STRIPE_SECRET_KEY],
+    ['Stripe · Webhook', !!process.env.STRIPE_WEBHOOK_SECRET],
+    ['Stockage des fichiers', !!process.env.BLOB_READ_WRITE_TOKEN],
+    ['Adresse du site', !!process.env.SITE_URL],
+    ['Discord · Catalogue', !!process.env.DISCORD_WEBHOOK_CATALOGUE],
+    ['Discord · Ventes', !!process.env.DISCORD_WEBHOOK_VENTES],
   ];
-  return (
-    <>
-      <div className="admin-head">
-        <div><div className="eyebrow">Boutique</div><h1 className="display">Tableau de bord</h1></div>
-        <div style={{ display: 'flex', gap: 10 }}>
-          <a href="/" target="_blank" className="btn btn-ghost">Voir la boutique ↗</a>
-          <Link href="/admin/articles" className="btn btn-primary">Ajouter un script</Link>
-        </div>
-      </div>
-      <div className="kpis">
-        <div className="card kpi"><div>Ventes du mois</div><div>{euros(k.mois)}</div></div>
-        <div className="card kpi"><div>Commandes</div><div>{k.commandes}</div></div>
-        <div className="card kpi"><div>Clients</div><div>{k.clients}</div></div>
-        <div className="card kpi"><div>Scripts en ligne</div><div>{k.scripts}</div></div>
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start' }}>
-        <section className="card" style={{ flex: '2 1 480px', minWidth: 0, padding: 22 }}>
-          <div style={{ fontWeight: 800, fontSize: 17, color: '#fff', marginBottom: 10 }}>Dernières commandes</div>
-          {recent.length ? (
-            <div className="table-box"><table className="t"><thead><tr><th>Date</th><th>Client</th><th>Scripts</th><th>Montant</th></tr></thead><tbody>
-              {recent.map((o) => (
-                <tr key={o.id}><td>{new Date(o.created_at).toLocaleDateString('fr-FR')}</td><td>{o.email || '—'}</td><td>{o.produits || '—'}</td><td>{euros(o.amount_cents)}{o.status !== 'payee' ? ' (remb.)' : ''}</td></tr>
-              ))}
-            </tbody></table></div>
-          ) : <div className="empty" style={{ padding: 28 }}>Pas encore de commande.</div>}
-        </section>
-        <section className="card" style={{ flex: '1 1 280px', minWidth: 0, padding: 22 }}>
-          <div style={{ fontWeight: 800, fontSize: 17, color: '#fff', marginBottom: 10 }}>Configuration</div>
-          {checks.map(([l, ok]) => (
-            <div key={l} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 0', borderBottom: '1px solid #1A1435', fontSize: 14 }}>
-              <span>{l}</span><span style={{ color: ok ? '#86EFAC' : '#FDA4AF', fontWeight: 800 }}>{ok ? 'OK' : 'À régler'}</span>
-            </div>
-          ))}
-          <DecoToggle initial={await getSetting('deco_stickers', true)} />
-          {process.env.DISCORD_WEBHOOK_CATALOGUE ? <DiscordSync /> : null}
-        </section>
-      </div>
-    </>
-  );
+  const metrics = [
+    ['Chiffre d’affaires du mois', euros(k.mois), 'wallet'],
+    ['Commandes payées', k.commandes, 'receipt'],
+    ['Clients', k.clients, 'user'],
+    ['Scripts en ligne', k.scripts, 'box'],
+  ];
+  return <>
+    <div className="admin-head"><div><h1>Tableau de bord</h1><p>Vue d’ensemble de ta boutique.</p></div>
+      <Link href="/admin/articles/nouveau" className="btn btn-primary"><AdminIcon name="plus"/> Nouveau script</Link>
+    </div>
+    <div className="admin-kpis">{metrics.map(([label,value,icon])=><div key={label} className="admin-kpi card"><div className="admin-kpi-label"><span>{label}</span><AdminIcon name={icon}/></div><strong>{value}</strong></div>)}</div>
+    <div className="admin-dashboard-grid">
+      <section className="card admin-section">
+        <div className="admin-section-head"><h2>Dernières commandes</h2><Link href="/admin/commandes" className="admin-text-link">Voir tout <AdminIcon name="arrow" size={14}/></Link></div>
+        {recent.length ? <div className="table-box"><table className="t"><thead><tr><th>Date</th><th>Client</th><th>Scripts</th><th>Montant</th></tr></thead><tbody>{recent.map(o=><tr key={o.id}><td>{new Date(o.created_at).toLocaleDateString('fr-FR')}</td><td>{o.email||'—'}</td><td>{o.produits||'—'}</td><td>{euros(o.amount_cents)} {o.status !== 'payee' && <span className="admin-status off">Remb.</span>}</td></tr>)}</tbody></table></div>
+          : <div className="admin-empty"><AdminIcon name="receipt" size={30}/><strong>Aucune commande pour le moment</strong><p>Les nouvelles ventes s’afficheront ici.</p><Link href="/admin/commandes" className="btn btn-ghost btn-sm">Voir les commandes</Link></div>}
+      </section>
+      <section className="card admin-section">
+        <div className="admin-section-head"><h2>Configuration</h2></div>
+        <div className="admin-checks">{checks.map(([label,ok])=><div key={label}><span>{label}</span><span className={'admin-status'+(ok?' ok':' off')}><i/>{ok?'Configuré':'À régler'}</span></div>)}</div>
+        <DecoToggle initial={await getSetting('deco_stickers', true)}/>
+        {process.env.DISCORD_WEBHOOK_CATALOGUE ? <DiscordSync/> : null}
+      </section>
+    </div>
+    <section className="admin-quick card"><div className="admin-quick-icon"><AdminIcon name="box" size={23}/></div><div><h2>Gérer le catalogue</h2><p>Modifier les prix, les miniatures et la visibilité des scripts.</p></div><Link href="/admin/articles" className="btn btn-ghost">Ouvrir les scripts <AdminIcon name="arrow" size={15}/></Link></section>
+  </>;
 }
