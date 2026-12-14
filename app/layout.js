@@ -4,6 +4,7 @@ import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
 import '@fontsource/manrope/800.css';
 import './globals.css';
+import './ambience.css';
 
 export const metadata = {
   title: { default: 'B9R & Lennenzo Script · Scripts FiveM', template: '%s · B9R & Lennenzo Script' },
