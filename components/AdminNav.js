@@ -6,6 +6,7 @@ import AdminIcon from './admin/AdminIcon';
 const links = [
   ['/admin', 'Tableau de bord', 'dashboard'],
   ['/admin/articles', 'Scripts', 'box'],
+  ['/admin/promotions', 'Promotions', 'tag'],
   ['/admin/commandes', 'Commandes', 'receipt'],
 ];
 export default function AdminNav() {
@@ -17,7 +18,6 @@ export default function AdminNav() {
       return <Link key={href} href={href} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined}><AdminIcon name={icon}/><span>{label}</span></Link>;
     })}
     <span className="admin-nav-label admin-nav-stripe">Stripe</span>
-    <a href="https://dashboard.stripe.com/coupons" target="_blank" rel="noreferrer"><AdminIcon name="tag"/><span>Codes promo</span><AdminIcon name="external" size={13}/></a>
     <a href="https://dashboard.stripe.com/payments" target="_blank" rel="noreferrer"><AdminIcon name="card"/><span>Paiements</span><AdminIcon name="external" size={13}/></a>
   </nav>;
 }

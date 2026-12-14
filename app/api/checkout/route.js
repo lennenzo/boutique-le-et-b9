@@ -1,21 +1,23 @@
 import { NextResponse } from 'next/server';
-import { sql, ensureSchema } from '@/lib/db';
+import { priceCart } from '@/lib/cart-pricing';
+import { displayProductName, siteUrl } from '@/lib/format';
+import { CartInputError } from '@/lib/promo-pricing.mjs';
 import { stripe } from '@/lib/stripe';
-import { siteUrl } from '@/lib/format';
 
 export async function POST(req) {
   try {
     const body = await req.json().catch(() => ({}));
-    const ids = [...new Set((body.ids || []).map((x) => parseInt(x, 10)).filter(Number.isInteger))].slice(0, 50);
-    if (!ids.length) return NextResponse.json({ error: 'Panier vide' }, { status: 400 });
-
-    await ensureSchema();
-    // Les prix viennent TOUJOURS de la base, jamais du navigateur.
-    const products = await sql`SELECT id, name, short_desc, price_cents, images FROM store_b9r_products
-                               WHERE id IN ${sql(ids)} AND visible = TRUE AND price_cents > 0`;
-    if (!products.length) return NextResponse.json({ error: 'Ces scripts ne sont plus disponibles' }, { status: 400 });
-
-    const total = products.reduce((t, p) => t + p.price_cents, 0);
+    let priced;
+    try { priced = await priceCart(body); }
+    catch (e) {
+      if (!(e instanceof CartInputError)) throw e;
+      return NextResponse.json({error:e.message},{status:400});
+    }
+    const { products, lines, total, hasInvalid } = priced;
+    if (hasInvalid) return NextResponse.json({error:'Un code promo est invalide ou a été désactivé. Vérifie ton panier.'},{status:400});
+    if (body.expectedTotal != null && body.expectedTotal !== total) {
+      return NextResponse.json({error:'Le prix a changé. Vérifie le nouveau total avant de payer.'},{status:409});
+    }
     if (total < 50) {
       return NextResponse.json({ error: 'Le paiement par carte demande un panier d’au moins 0,50 €. Ajoute un autre script pour continuer.' }, { status: 400 });
     }
@@ -24,20 +26,21 @@ export async function POST(req) {
     const session = await stripe().checkout.sessions.create({
       mode: 'payment',
       locale: 'fr',
-      allow_promotion_codes: true,
-      line_items: products.map((p) => ({
+      allow_promotion_codes: false,
+      line_items: products.map((p, i) => ({
         quantity: 1,
         price_data: {
           currency: 'eur',
-          unit_amount: p.price_cents,
+          unit_amount: lines[i].final_cents,
           product_data: {
-            name: p.name,
+            name: displayProductName(p.name),
+            metadata: { store_product_id: String(p.id), ...(lines[i].promo_code ? {store_promo_code: lines[i].promo_code, store_promo_id: String(lines[i].promo_code_id)} : {}) },
             ...(p.short_desc ? { description: p.short_desc.slice(0, 300) } : {}),
             ...((p.images || [])[0] ? { images: [(p.images || [])[0]] } : {}),
           },
         },
       })),
-      metadata: { products: products.map((p) => p.id).join(','), source: 'store_b9r' },
+      metadata: { source: 'store_b9r', pricing: 'exclusive-v1' },
       success_url: `${base}/merci?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/panier`,
     });

@@ -63,7 +63,7 @@ Vercel > Settings > **Domains** > ajoute ton domaine et suis les instructions DN
 ## Comment ça marche
 - **Prix** : toujours relus dans la base au moment du paiement (impossible de les modifier depuis le navigateur).
 - **Après paiement** : le client arrive sur `/commande/<code>`, sa page de téléchargement à vie. Le code est aussi visible dans l’admin (*Commandes > Ouvrir*) si un client le perd.
-- **Codes promo** : à créer dans Stripe (*Produits > Coupons*, puis *Codes promotionnels*) ; le champ apparaît sur la page de paiement.
+- **Promotions & codes promo** : dans Admin > Promotions. Réduction automatique par script, ou code en %/€ valable sur un script ou tous. Un seul code par article, le meilleur prix l’emporte (pas de cumul). Le champ Stripe a été désactivé pour éviter le cumul. Les anciens codes Stripe doivent être recréés manuellement dans ce nouveau gestionnaire si nécessaire. Les montants et codes sont validés côté serveur.
 - **Remboursement** : depuis Stripe ; la commande passe en « Remboursée » et les téléchargements sont coupés.
 - **Supprimer un script déjà vendu** : il est seulement masqué, pour que les acheteurs gardent leur téléchargement.
 - **Fichiers** : les zips sont stockés avec un nom aléatoire impossible à deviner et ne sont jamais affichés sur le site ; le lien n’est donné qu’après achat.
