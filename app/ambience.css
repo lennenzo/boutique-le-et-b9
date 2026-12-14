@@ -1,0 +1,114 @@
+/* Brand: original supplied metallic monogram, including the seasonal hat. */
+.logo-mark > .brand-mark-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  border-radius: 0;
+  user-select: none;
+}
+.store .logo-mark { width: 55px; height: 55px; }
+.store-festive .logo-mark > .santa-hat-photo {
+  width: 112%;
+  left: -16%;
+  bottom: 73%;
+  transform: rotate(-13deg);
+}
+.store .logo:hover .brand-mark-image { filter: brightness(1.12); }
+@media (max-width: 540px) {
+  .store .logo-mark { width: 44px; height: 44px; }
+}
+.admin .logo-mark, .admin-login .logo-mark { width: 39px; height: 39px; }
+
+/* Animated violet illumination: an independent decorative layer under the
+   shop, never above links or controls. No JavaScript loops or video assets. */
+.store main {
+  isolation: isolate;
+}
+.store-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.ambient-glow-top {
+  top: -220px;
+  left: 18%;
+  width: min(86vw, 1240px);
+  height: 700px;
+  background: radial-gradient(ellipse at 50% 48%, #822de36b 0%, #5c19b149 30%, #40137921 53%, transparent 74%);
+  animation: storeAuroraTop 13s ease-in-out infinite alternate;
+}
+.ambient-glow-mid {
+  top: 37%;
+  right: -15%;
+  width: min(82vw, 1100px);
+  height: 680px;
+  background: radial-gradient(ellipse at center, #7531df63 0%, #4d1c9c3b 34%, transparent 73%);
+  animation: storeAuroraMid 17s ease-in-out -5s infinite alternate;
+}
+.ambient-glow-bottom {
+  bottom: -245px;
+  left: -18%;
+  width: min(89vw, 1240px);
+  height: 680px;
+  background: radial-gradient(ellipse at center, #6e25c553 0%, #41108c30 37%, transparent 72%);
+  animation: storeAuroraTop 19s ease-in-out -9s infinite alternate-reverse;
+}
+.ambient-particles { position: absolute; inset: 0; }
+.ambient-particles i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #cba6ff;
+  opacity: 0;
+  animation: storeDustDrift var(--duration) ease-in-out var(--delay) infinite;
+}
+.ambient-particles .ambient-spark {
+  background: #e5d5ff;
+  box-shadow: 0 0 7px 1px #a67afa8c;
+}
+.store-atmosphere-festive .ambient-spark {
+  background: #ffe5b4;
+  box-shadow: 0 0 8px 1px #f5d49a88;
+}
+@keyframes storeAuroraTop {
+  0% { transform: translate3d(-18%, 0, 0) scale(0.92); opacity: .64; }
+  100% { transform: translate3d(17%, 65px, 0) scale(1.14); opacity: 1; }
+}
+@keyframes storeAuroraMid {
+  0% { transform: translate3d(14%, -55px, 0) scale(1); opacity: .66; }
+  100% { transform: translate3d(-25%, 75px, 0) scale(1.13); opacity: .95; }
+}
+@keyframes storeDustDrift {
+  0% { transform: translate3d(0, 40px, 0); opacity: 0; }
+  24% { opacity: .55; }
+  55% { opacity: .85; }
+  78% { opacity: .36; }
+  100% { transform: translate3d(var(--drift), -100px, 0); opacity: 0; }
+}
+@media (max-width: 700px) {
+  .ambient-glow-top { top: -155px; left: -14%; width: 126vw; height: 510px; }
+  .ambient-glow-mid { right: -30%; width: 128vw; height: 520px; }
+  .ambient-glow-bottom { left: -26%; width: 130vw; height: 460px; }
+  .ambient-particles i:nth-child(n+13) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow { animation: none; opacity: .65; will-change: auto; }
+  .ambient-particles { display: none; }
+}

@@ -3,6 +3,7 @@ import { CartProvider } from '@/components/CartProvider';
 import Header from '@/components/Header';
 import Logo from '@/components/Logo';
 import { Snow } from '@/components/Decor';
+import AmbientBackground from '@/components/AmbientBackground';
 import { getSetting } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -25,6 +26,7 @@ export default async function BoutiqueLayout({ children }) {
         </div>
         <Header festive={festive} />
         <main>
+          <AmbientBackground festive={festive} />
           {festive && <div className="christmas-edge-decor" aria-hidden="true"><img src="/images/noel-corner-left.webp" alt="" /><img src="/images/noel-corner-right.webp" alt="" /></div>}
           {children}
         </main>
