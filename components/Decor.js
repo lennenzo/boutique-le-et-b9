@@ -63,12 +63,10 @@ export function Garland() {
   );
 }
 
-export function SantaHat({ width = 30, height = 24 }) {
-  return (
-    <svg aria-hidden="true" width={width} height={height} viewBox="0 0 34 28">
-      <path d="M3 22 C 8 6, 22 0, 30 12 L 24 14 C 20 9, 14 10, 10 22 Z" fill="#E11D48" />
-      <rect x="1" y="19" width="16" height="7" rx="3.5" fill="#FFFFFF" />
-      <circle cx="30" cy="13" r="4" fill="#FFFFFF" />
-    </svg>
-  );
+export function SantaHat() {
+  return <img className="santa-hat-photo" src="/images/noel-bonnet-realiste.webp" alt="" aria-hidden="true" width="220" height="148" />;
+}
+
+export function SantaPortrait() {
+  return <div className="christmas-santa" aria-hidden="true"><img src="/images/noel-pere-realiste.webp" alt="" fetchPriority="high" width="900" height="829" /></div>;
 }

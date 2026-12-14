@@ -3,6 +3,7 @@ import { listProducts, getPublicStats, getSetting } from '@/lib/db';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
 import ProductPrice from '@/components/ProductPrice';
+import { SantaPortrait } from '@/components/Decor';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,7 +65,7 @@ export default async function Home({ searchParams }) {
   return (
     <>
       <section className="wrap clean-hero-wrap">
-        <div className="clean-hero">
+        <div className={`clean-hero${festive ? ' clean-hero-christmas' : ''}`}>
           <div className="clean-hero-copy">
             {festive && <p className="clean-season"><span/> La boutique de Noël</p>}
             <h1>Des scripts FiveM<br/> pour ton serveur.</h1>
@@ -77,6 +78,7 @@ export default async function Home({ searchParams }) {
               <span><Check />Paiement sécurisé</span><span><Check />Téléchargement immédiat</span>
             </div>
           </div>
+          {festive && <SantaPortrait />}
           <div className="clean-hero-feature" id={hasOffer ? "promotions" : undefined}>
             {featured ? (
               <Link href={`/script/${featured.slug}`} className="clean-feature-link" aria-label={`Découvrir ${featured.name}`}>
@@ -101,7 +103,7 @@ export default async function Home({ searchParams }) {
         </Catalog>
       </section>
 
-      <PurchaseSteps festive={false} />
+      <PurchaseSteps festive={festive} />
 
       {(stats.clients > 0 || stats.commandes > 0 || stats.telechargements > 0) && <section className="wrap metrics-section" aria-label="Statistiques de la boutique">
         <div className="stats">

@@ -13,7 +13,7 @@ export default async function BoutiqueLayout({ children }) {
   return (
     <CartProvider>
       <div className={`store${festive ? ' store-festive' : ''}`}>
-        {festive && <Snow count={15} />}
+        {festive && <Snow count={37} />}
         <div className="marquee">
           <div className="wrap announcement">
             <span>{festive ? 'Joyeuses fêtes de la part de B9R & Lennenzo' : 'Scripts FiveM, créés par B9R & Lennenzo'}</span>
@@ -24,7 +24,10 @@ export default async function BoutiqueLayout({ children }) {
           </div>
         </div>
         <Header festive={festive} />
-        <main>{children}</main>
+        <main>
+          {festive && <div className="christmas-edge-decor" aria-hidden="true"><img src="/images/noel-corner-left.webp" alt="" /><img src="/images/noel-corner-right.webp" alt="" /></div>}
+          {children}
+        </main>
         <footer className="footer">
           {festive && <div className="footer-holiday-trim" aria-hidden="true" />}
           <div className="wrap footer-content">

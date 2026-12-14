@@ -42,6 +42,7 @@ export default function Catalog({ categories, items, festive, guide, children, i
   return (
     <>
       <div className="catalog-heading clean-catalog-heading">
+        {festive && <img className="catalog-christmas-branch" src="/images/noel-corner-left.webp" alt="" aria-hidden="true" loading="lazy"/>}
         <div><h2 className="display">Nos scripts</h2><p className="muted section-intro">Trouve le script adapté à ton serveur.</p></div>
         <span className="catalog-total">{plural(items.length, 'script')} disponible{items.length === 1 ? '' : 's'}</span>
       </div>
