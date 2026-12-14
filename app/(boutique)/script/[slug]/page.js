@@ -5,6 +5,7 @@ import ProductPrice from '@/components/ProductPrice';
 import AddToCart from '@/components/AddToCart';
 import { cartPayload } from '@/components/ProductCard';
 import { productStickers } from '@/lib/stickers';
+import { displayProductName } from '@/lib/format';
 import { StickerStack } from '@/components/Sticker';
 
 export const dynamic = 'force-dynamic';
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = await getProductBySlug(slug).catch(() => null);
-  return p ? { title: p.name, description: p.short_desc } : {};
+  return p ? { title: displayProductName(p.name), description: p.short_desc } : {};
 }
 
 export default async function ScriptPage({ params }) {
@@ -27,7 +28,7 @@ export default async function ScriptPage({ params }) {
         <div style={{ flex: '1 1 560px', minWidth: 0, display: 'grid', gap: 14 }}>
           {images.length ? (
             images.map((src, i) => (
-              <img key={src} src={src} alt={i === 0 ? `Aperçu de ${p.name}` : ''} style={{ width: '100%', borderRadius: 18, border: '1px solid var(--line)' }} />
+              <img key={src} src={src} alt={i === 0 ? `Aperçu de ${displayProductName(p.name)}` : ''} style={{ width: '100%', borderRadius: 18, border: '1px solid var(--line)' }} />
             ))
           ) : (
             <div className="ph" style={{ aspectRatio: '16/9', borderRadius: 18 }}>Aperçu à venir</div>
@@ -36,7 +37,7 @@ export default async function ScriptPage({ params }) {
         <aside className="card script-purchase">
           <StickerStack list={productStickers(p).filter(s => s.key !== "promo")} size="md" className="product-labels detail-labels" />
           <div className="eyebrow">{p.category}</div>
-          <h1 className="display script-title">{p.name}</h1>
+          <h1 className="display script-title">{displayProductName(p.name)}</h1>
           <p className="muted" style={{ lineHeight: 1.6, margin: '0 0 20px' }}>{p.short_desc}</p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
             <span className="badge">{p.framework}</span>

@@ -3,6 +3,7 @@ import { listProducts, getPublicStats, getSetting } from '@/lib/db';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
 import ProductPrice from '@/components/ProductPrice';
+import { displayProductName } from '@/lib/format';
 import Sticker from '@/components/Sticker';
 import { SantaPortrait } from '@/components/Decor';
 
@@ -82,13 +83,13 @@ export default async function Home({ searchParams }) {
           {festive && <SantaPortrait />}
           <div className="clean-hero-feature" id={hasOffer ? "promotions" : undefined}>
             {featured ? (
-              <Link href={`/script/${featured.slug}`} className="clean-feature-link" aria-label={`Découvrir ${featured.name}`}>
+              <Link href={`/script/${featured.slug}`} className="clean-feature-link" aria-label={`Découvrir ${displayProductName(featured.name)}`}>
                 <div className="clean-feature-image">
-                  {img ? <img src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high"/> : <div className="ph">Aperçu à venir</div>}
+                  {img ? <img src={img} alt={`Aperçu en jeu : ${displayProductName(featured.name)}`} fetchPriority="high"/> : <div className="ph">Aperçu à venir</div>}
                   {hasOffer && <Sticker s={{ key: festive ? 'noel' : 'promo', label: festive ? 'Offre de Noël' : 'Promotion' }} className="featured-graphic-tag" size="md" />}
                 </div>
                 <div className="clean-feature-caption">
-                  <div><span className="clean-feature-meta">{featured.framework} · {featured.category}</span><strong>{featured.name}</strong></div>
+                  <div><span className="clean-feature-meta">{featured.framework} · {featured.category}</span><strong>{displayProductName(featured.name)}</strong></div>
                   {hasOffer ? <ProductPrice product={featured} className="clean-feature-price" /> : <span aria-hidden="true">↗</span>}
                 </div>
               </Link>
@@ -99,7 +100,7 @@ export default async function Home({ searchParams }) {
       </section>
 
       <section id="scripts" className="wrap section catalog-section">
-        <Catalog key={`${initialQuery}-${initialPromo}`} categories={categories} items={products.map(p => ({ category: p.category, name: p.name, short_desc: p.short_desc, framework: p.framework, resource: p.resource, price_cents: p.price_cents, compare_cents: p.compare_cents }))} festive={festive} initialQuery={initialQuery} initialPromo={initialPromo} dbError={dbError}>
+        <Catalog key={`${initialQuery}-${initialPromo}`} categories={categories} items={products.map(p => ({ category: p.category, name: displayProductName(p.name), short_desc: p.short_desc, framework: p.framework, resource: p.resource, price_cents: p.price_cents, compare_cents: p.compare_cents }))} festive={festive} initialQuery={initialQuery} initialPromo={initialPromo} dbError={dbError}>
           {products.map(p => <ProductCard key={p.id} p={p} />)}
         </Catalog>
       </section>
