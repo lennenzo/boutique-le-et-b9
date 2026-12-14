@@ -4,6 +4,7 @@ import { logout } from '@/lib/actions';
 import Logo from '@/components/Logo';
 import AdminNav from '@/components/AdminNav';
 import AdminIcon from '@/components/admin/AdminIcon';
+import { SoundToggle } from '@/components/UISounds';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin', robots: { index: false } };
@@ -23,7 +24,7 @@ export default async function AdminLayout({ children }) {
         <AdminNav />
         <div className="admin-side-bottom">
           <a className="admin-shop-link" href="/" target="_blank" rel="noreferrer"><AdminIcon name="external"/> Voir la boutique</a>
-          <div className="admin-profile"><span className="admin-avatar">{String(user).slice(0,1).toUpperCase()}</span><div><strong>{user}</strong><small>Administrateur</small></div></div>
+          <div className="admin-profile"><span className="admin-avatar">{String(user).slice(0,1).toUpperCase()}</span><div><strong>{user}</strong><small>Administrateur</small></div><SoundToggle/></div>
           <form action={logout}><button className="admin-logout" type="submit"><AdminIcon name="exit" size={17}/> Se déconnecter</button></form>
         </div>
       </aside>
