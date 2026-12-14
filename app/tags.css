@@ -1,0 +1,121 @@
+/* An illustrated family of product tags. The art is transparent; the
+   captions remain live HTML rather than a baked-in price or percentage. */
+.graphic-tag {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tag-width, 118px);
+  height: 39px;
+  padding: 5px 12% 5px 31%;
+  padding-left: calc(var(--tag-width, 118px) * .30);
+  padding-right: calc(var(--tag-width, 118px) * .11);
+  color: #fff;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 2px 2px #0008);
+}
+.graphic-tag-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+.graphic-tag-text {
+  position: relative;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.graphic-tag-md {
+  width: calc(var(--tag-width, 118px) + 12px);
+  height: 44px;
+  font-size: 11px;
+}
+.graphic-tag[data-tag="promo"] {
+  padding-inline: 16px;
+  color: #fff5de;
+}
+.graphic-tag[data-tag="promo"] .graphic-tag-text { color: #fff5de; }
+.graphic-tag-discount {
+  width: 90px;
+  height: 39px;
+  padding: 6px 15px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.graphic-tag-discount.graphic-tag-md {
+  width: 96px;
+  height: 43px;
+  font-size: 18px;
+}
+.graphic-tag[data-tag="best"] .graphic-tag-text { color: #fff0bd; }
+.graphic-tag[data-tag="noel"] .graphic-tag-text { color: #fff3d0; }
+.graphic-tag[data-tag="fr"] .graphic-tag-text { color: #fff; }
+.store .product-card-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1px 5px;
+  margin: -5px 0 2px;
+  min-width: 0;
+}
+.store .product-card-tags .graphic-tag {
+  max-width: 100%;
+}
+.store .product-card-tags .graphic-tag-discount {
+  margin-right: 2px;
+  transform: rotate(-2deg);
+}
+.store .product-card-tags .graphic-tag:hover { filter: brightness(1.08) drop-shadow(0 2px 2px #0009); }
+.store .featured-graphic-tag {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  z-index: 1;
+}
+.store .clean-feature-image .graphic-tag-art {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.store .detail-labels { gap: 6px; }
+.store .detail-price .graphic-tag-discount { width: 112px; height: 48px; font-size: 21px; }
+.admin .admin-sticker-picker { gap: 7px; align-items: center; }
+.admin .admin-sticker-picker button {
+  padding: 3px;
+  border-radius: 6px;
+  opacity: .78;
+}
+.admin .admin-sticker-picker button[aria-pressed="true"] {
+  opacity: 1;
+  border-color: #d4b6ff;
+  background: #3a2753;
+}
+@media (max-width: 540px) {
+  .store .product-card-tags { margin-top: -3px; gap: 2px 4px; }
+  .store .product-card-tags .graphic-tag { height: 35px; }
+  .store .product-card-tags .graphic-tag-discount { width: 78px; font-size: 15px; }
+  .store .featured-graphic-tag { left: 7px; top: 7px; }
+}
+@media (max-width: 420px) {
+  .store .product-card-tags .graphic-tag { height: 39px; }
+}
