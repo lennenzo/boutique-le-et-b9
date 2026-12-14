@@ -14,9 +14,9 @@ export default function Sticker({ s, size = 'sm', className = '', ariaLabel }) {
       className={`graphic-tag graphic-tag-${size}${discount ? ' graphic-tag-discount' : ''} ${className}`}
       data-tag={key}
       aria-label={ariaLabel}
-      style={{ '--tag-width': `${Math.max(100, 62 + s.label.length * 5.5)}px` }}
+      style={{ '--tag-width': `${Math.max(72, 31 + s.label.length * 5.25)}px` }}
     >
-      <img className="graphic-tag-art" src={`/images/tags/${key}.webp`} alt="" aria-hidden="true" />
+      <img className="graphic-tag-art" src={`/images/tags-v2/${key}.webp`} alt="" aria-hidden="true" />
       <span className="graphic-tag-text">{s.label}</span>
     </span>
   );
