@@ -24,7 +24,9 @@ export async function POST(req) {
         const s = list.data[0];
         if (s) {
           await ensureSchema();
-          await sql`UPDATE store_b9r_orders SET status = 'remboursee' WHERE stripe_session = ${s.id}`;
+          const [o] = await sql`UPDATE store_b9r_orders SET status = 'remboursee' WHERE stripe_session = ${s.id} RETURNING id`;
+          // Remboursé = les scripts de la commande ne démarrent plus.
+          if (o) await sql`UPDATE store_b9r_licences SET status = 'bloquee', note = 'Remboursement Stripe' WHERE order_id = ${o.id}`;
         }
       }
     }

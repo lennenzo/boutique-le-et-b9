@@ -1324,3 +1324,21 @@ button.admin-status:hover{border-color:currentColor}
  .store-festive .snow{opacity:.3}
 }
 @media(prefers-reduced-motion:reduce){.store-festive .snow{display:none}.store-festive .garland-wire i{animation:none}}
+
+/* ---------- Licences ---------- */
+.lic-search{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.lic-search .input{flex:1 1 260px;padding:9px 12px}
+.lic-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#e9dcff;background:#1d1729;border:1px solid #30264181;border-radius:5px;padding:3px 6px;white-space:nowrap;user-select:all}
+.lic-host{font-size:11px;margin-top:2px}
+.lic-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.lic-actions .btn{white-space:nowrap}
+.lic-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.lic-form{display:grid;gap:12px}
+.lic-form label{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.lic-form .input{padding:9px 12px}
+@media (max-width:900px){.lic-grid{grid-template-columns:1fr}}
+/* Clé de licence côté client */
+.lic-box{margin-top:12px;padding:12px 14px;border:1px dashed var(--line2);border-radius:10px;display:grid;gap:8px}
+.lic-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lic-line code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;user-select:all;overflow-wrap:anywhere}
+.lic-cfg{font-size:12px;opacity:.85}

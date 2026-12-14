@@ -3,6 +3,7 @@ import { getOrderByToken } from '@/lib/orders';
 import { euros } from '@/lib/format';
 import ClearCart from '@/components/ClearCart';
 import CopyLink from '@/components/CopyLink';
+import CopyText from '@/components/CopyText';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Mes téléchargements', robots: { index: false } };
@@ -31,7 +32,8 @@ export default async function Commande({ params, searchParams }) {
       ) : (
         <div className="card" style={{ padding: 22 }}>
           {order.items.map((it) => (
-            <div key={it.id} className="row-item">
+            <div key={it.id} className="order-item">
+            <div className="row-item">
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', minWidth: 0 }}>
                 {(it.images || [])[0] ? <img src={it.images[0]} alt="" className="thumb" /> : <span className="thumb" />}
                 <div>
@@ -44,6 +46,28 @@ export default async function Commande({ params, searchParams }) {
               ) : (
                 <span className="badge badge-off">Fichier bientôt disponible</span>
               )}
+            </div>
+            {it.licence_key ? (
+              <div className="lic-box">
+                <div className="lic-line">
+                  <span className="muted" style={{ fontSize: 12, fontWeight: 700 }}>Clé de licence</span>
+                  <code style={{ color: 'var(--ink)', fontWeight: 800 }}>{it.licence_key}</code>
+                  <CopyText text={it.licence_key} />
+                </div>
+                <div className="lic-line lic-cfg">
+                  <span className="muted">Dans le config.lua du script :</span>
+                  <code>Config.Licence = '{it.licence_key}'</code>
+                  <CopyText text={`Config.Licence = '${it.licence_key}'`} label="Copier la ligne" />
+                </div>
+                <div className="muted" style={{ fontSize: 12 }}>
+                  {it.licence_status !== 'active'
+                    ? 'Licence bloquée : contacte le support sur Discord.'
+                    : it.licence_ip
+                      ? `Active, liée au serveur ${it.licence_ip}. Pour changer de serveur, demande une réinitialisation au support.`
+                      : 'Valable pour 1 serveur : elle se lie au premier serveur qui lance le script.'}
+                </div>
+              </div>
+            ) : null}
             </div>
           ))}
         </div>

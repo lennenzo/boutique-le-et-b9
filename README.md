@@ -77,6 +77,12 @@ Sur Discord : *Paramètres du salon > Intégrations > Webhooks > Nouveau webhook
 - **Salon catalogue** (`DISCORD_WEBHOOK_CATALOGUE`) : chaque script publié dans l’admin y est posté (image, prix, framework, bouton d’achat). Modifier le script met le message à jour ; le masquer ou le supprimer retire le message. Bouton « Republier tout le catalogue » sur le tableau de bord.
 - **Salon ventes** (`DISCORD_WEBHOOK_VENTES`, à garder privé staff) : chaque vente y est annoncée (montant, scripts, e-mail masqué, lien de la commande).
 
+## Licences (1 achat = 1 serveur)
+- Chaque script acheté reçoit une clé `B9R-XXXX-XXXX-XXXX-XXXX`, affichée sur la page de commande du client (avec la ligne `Config.Licence = '...'` à copier).
+- Le module Lua `licence_b9r` (zip à part) appelle `POST /api/licence/verify` au démarrage du script : la 1re IP est liée à la clé, une autre IP est refusée et le script s'arrête.
+- Admin > Licences : réinitialiser le serveur, bloquer/débloquer, offrir une clé, voir les démarrages refusés. Un remboursement Stripe bloque les clés de la commande.
+- Le champ « Ressource » du script dans l'admin doit être le nom donné à `proteger.py`.
+
 ## À compléter avant d’ouvrir
 - La page `/cgv` (identité du vendeur, licence, remboursements) : fichier `app/(boutique)/cgv/page.js`.
 

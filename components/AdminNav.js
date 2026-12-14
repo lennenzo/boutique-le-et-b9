@@ -7,6 +7,7 @@ const links = [
   ['/admin', 'Tableau de bord', 'dashboard'],
   ['/admin/articles', 'Scripts', 'box'],
   ['/admin/commandes', 'Commandes', 'receipt'],
+  ['/admin/licences', 'Licences', 'check'],
 ];
 export default function AdminNav() {
   const path = usePathname();
