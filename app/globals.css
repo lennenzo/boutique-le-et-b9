@@ -1233,3 +1233,94 @@ button.admin-status:hover{border-color:currentColor}
 @media(max-width:860px){.admin{grid-template-columns:1fr}.admin .admin-side{height:auto;position:static;padding:15px 18px;gap:13px;border-right:0;border-bottom:1px solid #29262f;overflow:visible}.admin .admin-nav{display:flex;flex-direction:row;overflow-x:auto;gap:5px}.admin-nav-label{display:none}.admin .admin-nav a{font-size:12px;padding:9px}.admin-side-bottom{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:0}.admin-profile{padding:0;border:0}.admin-shop-link,.admin-logout{padding:5px 0;font-size:11px}.admin .admin-main{padding:22px 17px 40px}.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-grid{grid-template-columns:1fr}.admin-form-column:nth-child(2){order:-1}.admin-form-footer{position:static}.admin .admin-head h1{font-size:25px}.admin-quick{flex-wrap:wrap}.admin-quick>.btn{margin-left:0}}
 @media(max-width:440px){.admin .admin-kpi{padding:12px}.admin-kpi-label{font-size:11px}.admin .admin-main{padding-inline:12px}.admin .admin-section{padding:13px}.admin .admin-head{gap:12px}.admin .admin-head .btn{min-height:37px}.admin .admin-cover-actions{grid-template-columns:1fr 1fr}.admin .admin-profile small{display:none}.admin .admin-avatar{width:27px;height:27px}.admin .admin-form-footer{padding:12px}.admin-form-actions{width:100%}.admin-form-actions .btn:last-child{flex:1}}
 @media(prefers-reduced-motion:reduce){.admin-uploading i{animation:none}}
+
+/* Noël photographique — habillage saisonnier autonome de la boutique. */
+.store-festive{background:#000}
+.store-festive main{
+  isolation:isolate;
+  background:radial-gradient(ellipse 90% 550px at 64% 35px,#451579 0%,#230941 39%,transparent 84%),
+    radial-gradient(ellipse 85% 660px at 0% 52%,#3b106a 0%,#18052c 45%,transparent 82%),
+    radial-gradient(ellipse 75% 530px at 100% 100%,#39126b 0%,#170628 42%,transparent 82%),#000;
+}
+.store-festive .marquee{background:linear-gradient(100deg,#25103e,#4f2089 50%,#2f134c);border-bottom:1px solid #8b62a94a}
+.store-festive .announcement{color:#f2e4ca}
+.store-festive .header{background:#070508;border-color:#2d1d37}
+.store-festive .header-row{padding-top:31px;padding-bottom:15px;min-height:90px}
+.santa-hat-photo{position:absolute;z-index:2;width:138%;height:auto;max-width:none;left:-19%;bottom:70%;transform:rotate(-14deg);filter:drop-shadow(0 3px 2px #0009);pointer-events:none;user-select:none}
+.store-festive .logo-mark{overflow:visible}
+.store-festive .festive-garland{height:103px;margin-bottom:-30px;overflow:hidden;background:none}
+.store-festive .garland-foliage{background-size:auto 100%;background-repeat:repeat-x;filter:drop-shadow(0 6px 4px #000c)}
+.store-festive .garland-wire{transform:translateY(13px)}
+.store-festive .garland-wire i{width:3px;height:3px;opacity:.67;box-shadow:0 0 5px 1px var(--light);animation:holidayTwinkle 5.5s ease-in-out infinite}
+.store-festive .snow{z-index:5;opacity:.44;filter:none}
+.store-festive .snow span{box-shadow:none;background:#faf6ff}
+.christmas-edge-decor{display:none;position:absolute;inset:0 0 auto;height:340px;pointer-events:none;z-index:-1;overflow:hidden}
+.christmas-edge-decor img{position:absolute;width:clamp(95px,9vw,165px);height:auto;top:0;opacity:.88;filter:drop-shadow(0 5px 8px #000b)}
+.christmas-edge-decor img:first-child{left:0;transform:translateX(-18%)}
+.christmas-edge-decor img:last-child{right:0;transform:translateX(18%)}
+@media(min-width:1450px){.christmas-edge-decor{display:block}}
+.store-festive .clean-hero-wrap{position:relative;z-index:2;padding-top:42px;padding-bottom:35px}
+.clean-hero-christmas{grid-template-columns:minmax(0,1.12fr) minmax(0,.78fr) minmax(0,1fr);gap:clamp(15px,2vw,31px);align-items:center;position:relative;isolation:isolate}
+.clean-hero-christmas .clean-hero-copy{z-index:2;position:relative}
+.clean-hero-christmas h1{font-size:clamp(33px,3.2vw,49px);line-height:1.08}
+.clean-hero-christmas .clean-season{color:#f7dca1;margin-bottom:14px;font-size:13px}
+.clean-hero-christmas .clean-season span{background:#f0d3a0;box-shadow:0 0 8px #f3ce8466}
+.clean-hero-christmas .clean-hero-description{color:#d8cfe1}
+.clean-hero-christmas .clean-trust{gap:12px;color:#d0c4dc}
+.christmas-santa{position:relative;z-index:1;isolation:isolate;display:grid;place-items:center;align-self:center;min-width:0;pointer-events:none;user-select:none}
+.christmas-santa::before{content:"";position:absolute;z-index:-1;inset:8% -12% 8%;background:radial-gradient(ellipse,#ad6c9452 0%,#8457b42a 40%,transparent 72%);pointer-events:none}
+.christmas-santa img{width:100%;height:auto;max-height:370px;object-fit:contain;filter:drop-shadow(0 14px 16px #0009)}
+.clean-hero-christmas .clean-hero-feature{z-index:2}
+.clean-hero-christmas .clean-feature-link{background:#0e0a12;border-color:#6a4a79;box-shadow:0 12px 26px #0006}
+.clean-hero-christmas .clean-feature-tag{background:#f8e4be;color:#45241a;box-shadow:0 2px 6px #0005}
+.clean-hero-christmas .clean-hero-deco{width:82px;right:-10px;top:-22px;transform:rotate(7deg);filter:drop-shadow(0 4px 4px #0007)}
+.store-festive .catalog-section{border-top:1px solid #9770b74d}
+.catalog-christmas-branch{position:absolute;width:64px;height:70px;object-fit:contain;left:0;top:19px;pointer-events:none;filter:drop-shadow(0 4px 5px #0008)}
+.store-festive .clean-catalog-heading{position:relative;padding-left:73px;min-height:62px}
+.store-festive .clean-catalog-heading .catalog-christmas-branch{top:-6px;left:0}
+.store-festive .catalog-tabs button.active{color:#f6dba8;border-color:#ddbb7c}
+.store-festive .process-section{background:linear-gradient(100deg,#12071a,#211032 50%,#0d0614);border-color:#603d7158;padding-top:20px}
+.store-festive .process-festive{min-height:95px;padding:7px 118px;text-align:center;position:relative;justify-content:center}
+.store-festive .process-branch{width:90px;height:104px;top:-9px}
+.store-festive .cta-holiday{background:linear-gradient(105deg,#130b21,#36145e 73%,#200c33);border-color:#704c8e;min-height:175px;grid-template-columns:minmax(0,1fr) minmax(180px,.65fr)}
+.store-festive .cta-holiday-gifts{max-height:165px;max-width:360px;width:100%}
+.store-festive .footer{background:linear-gradient(115deg,#08040d,#211132 52%,#08040c);border-color:#4a2b63}
+.store-festive .footer-holiday-trim{height:74px;margin-top:-12px}
+.store-festive .footer-brand .logo{margin-top:7px}
+.store-festive .discount-pill{color:#ffe1d8;background:#642232;border:1px solid #a74555;font-weight:750}
+.store-festive .help{background:#20112e;border-color:#76539a}
+@media(max-width:930px){
+ .clean-hero-christmas{grid-template-columns:minmax(0,1fr) minmax(150px,.62fr);gap:18px 24px}
+ .clean-hero-christmas .clean-hero-feature{grid-column:1/-1;max-width:100%;width:100%}
+ .clean-hero-christmas .clean-feature-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:stretch}
+ .clean-hero-christmas .clean-feature-caption{border-top:0;flex-direction:column;justify-content:center;align-items:flex-start}
+ .christmas-santa img{max-height:285px}
+ .store-festive .festive-garland{height:82px;margin-bottom:-22px}
+ .store-festive .clean-hero-wrap{padding-top:32px}
+}
+@media(max-width:540px){
+ .store-festive .header-row{padding-top:27px;min-height:0}
+ .store-festive .festive-garland{height:65px;margin-bottom:-18px}
+ .store-festive .garland-wire{transform:translateY(0)}
+ .store-festive .clean-hero-wrap{padding-top:27px;padding-bottom:27px}
+ .clean-hero-christmas{grid-template-columns:minmax(0,1fr);gap:17px}
+ .clean-hero-christmas .clean-hero-copy{grid-column:1/-1}
+ .clean-hero-christmas h1{font-size:clamp(33px,9vw,43px)}
+ .clean-hero-christmas .clean-hero-description{font-size:13px;max-width:95%;margin-bottom:18px}
+ .clean-hero-christmas .clean-trust{margin-top:17px}
+ .christmas-santa{margin:0 auto;width:min(235px,67%)}
+ .christmas-santa img{max-height:218px}
+ .clean-hero-christmas .clean-hero-feature{grid-column:1/-1}
+ .clean-hero-christmas .clean-feature-link{display:block}
+ .clean-hero-christmas .clean-feature-caption{flex-direction:row;justify-content:space-between;align-items:center;border-top:1px solid #352b3f}
+ .clean-hero-christmas .clean-hero-deco{width:60px;right:-5px;top:-16px}
+ .store-festive .clean-catalog-heading{padding-left:52px;min-height:55px}
+ .store-festive .clean-catalog-heading .catalog-christmas-branch{width:45px;height:58px;top:-1px}
+ .store-festive .process-festive{min-height:70px;padding:5px 54px}
+ .store-festive .process-branch{width:42px;height:65px;top:0}
+ .store-festive .cta-holiday{grid-template-columns:1fr;gap:8px;padding:21px}
+ .store-festive .cta-holiday-gifts{max-height:125px;width:60%;justify-self:end;margin-top:0}
+ .store-festive .footer-holiday-trim{height:55px}
+ .store-festive .snow{opacity:.3}
+}
+@media(prefers-reduced-motion:reduce){.store-festive .snow{display:none}.store-festive .garland-wire i{animation:none}}
