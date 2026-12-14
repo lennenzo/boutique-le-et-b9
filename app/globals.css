@@ -1276,7 +1276,7 @@ button.admin-status:hover{border-color:currentColor}
 .clean-hero-christmas .clean-hero-deco{width:82px;right:-10px;top:-22px;transform:rotate(7deg);filter:drop-shadow(0 4px 4px #0007)}
 .store-festive .catalog-section{border-top:1px solid #9770b74d}
 .catalog-christmas-branch{position:absolute;width:64px;height:70px;object-fit:contain;left:0;top:19px;pointer-events:none;filter:drop-shadow(0 4px 5px #0008)}
-.store-festive .clean-catalog-heading{position:relative;padding-left:73px;min-height:62px}
+.store-festive .catalog-heading.clean-catalog-heading{position:relative;padding-left:73px;min-height:62px}
 .store-festive .clean-catalog-heading .catalog-christmas-branch{top:-6px;left:0}
 .store-festive .catalog-tabs button.active{color:#f6dba8;border-color:#ddbb7c}
 .store-festive .process-section{background:linear-gradient(100deg,#12071a,#211032 50%,#0d0614);border-color:#603d7158;padding-top:20px}
@@ -1314,7 +1314,7 @@ button.admin-status:hover{border-color:currentColor}
  .clean-hero-christmas .clean-feature-link{display:block}
  .clean-hero-christmas .clean-feature-caption{flex-direction:row;justify-content:space-between;align-items:center;border-top:1px solid #352b3f}
  .clean-hero-christmas .clean-hero-deco{width:60px;right:-5px;top:-16px}
- .store-festive .clean-catalog-heading{padding-left:52px;min-height:55px}
+ .store-festive .catalog-heading.clean-catalog-heading{padding-left:52px;min-height:55px}
  .store-festive .clean-catalog-heading .catalog-christmas-branch{width:45px;height:58px;top:-1px}
  .store-festive .process-festive{min-height:70px;padding:5px 54px}
  .store-festive .process-branch{width:42px;height:65px;top:0}
