@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import AddToCart from './AddToCart';
 import ProductPrice from './ProductPrice';
+import { StickerStack } from './Sticker';
+import { productStickers } from '@/lib/stickers';
 
 export function cartPayload(p) {
   return { id: p.id, slug: p.slug, name: p.name, price_cents: p.price_cents, image: (p.images || [])[0] || null };
@@ -15,6 +17,7 @@ export default function ProductCard({ p }) {
         {img ? <img src={img} alt={`Aperçu en jeu de ${p.name}`} loading="lazy" /> : <div className="ph" style={{ height: '100%' }}>Aperçu à venir</div>}
       </Link>
       <div className="product-body">
+        <StickerStack list={productStickers(p)} className="product-labels product-card-tags" />
         <div className="product-meta">
           <span className="product-framework">{p.framework}</span>
           <span>{p.category} <span aria-hidden="true">·</span> v{p.version}</span>
@@ -22,7 +25,7 @@ export default function ProductCard({ p }) {
         <h3><Link href={href}>{p.name}</Link></h3>
         <p className="product-description">{p.short_desc}</p>
         <div className="product-foot">
-          <ProductPrice product={p} />
+          <ProductPrice product={p} showPromo={false} />
           <div className="product-actions">
             <Link href={href} className="btn btn-ghost product-details-button">Détails <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg></Link>
             <AddToCart product={cartPayload(p)} withIcon />

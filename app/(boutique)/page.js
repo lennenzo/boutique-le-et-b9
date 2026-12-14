@@ -3,6 +3,7 @@ import { listProducts, getPublicStats, getSetting } from '@/lib/db';
 import ProductCard from '@/components/ProductCard';
 import Catalog from '@/components/Catalog';
 import ProductPrice from '@/components/ProductPrice';
+import Sticker from '@/components/Sticker';
 import { SantaPortrait } from '@/components/Decor';
 
 export const dynamic = 'force-dynamic';
@@ -84,7 +85,7 @@ export default async function Home({ searchParams }) {
               <Link href={`/script/${featured.slug}`} className="clean-feature-link" aria-label={`Découvrir ${featured.name}`}>
                 <div className="clean-feature-image">
                   {img ? <img src={img} alt={`Aperçu en jeu : ${featured.name}`} fetchPriority="high"/> : <div className="ph">Aperçu à venir</div>}
-                  {hasOffer && <span className="clean-feature-tag">{festive ? 'Offre de Noël' : 'Promotion'}</span>}
+                  {hasOffer && <Sticker s={{ key: festive ? 'noel' : 'promo', label: festive ? 'Offre de Noël' : 'Promotion' }} className="featured-graphic-tag" size="md" />}
                 </div>
                 <div className="clean-feature-caption">
                   <div><span className="clean-feature-meta">{featured.framework} · {featured.category}</span><strong>{featured.name}</strong></div>
