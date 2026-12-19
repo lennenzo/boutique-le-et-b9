@@ -55,9 +55,7 @@ export default async function Commande({ params, searchParams }) {
                   <CopyText text={it.licence_key} />
                 </div>
                 <div className="lic-line lic-cfg">
-                  <span className="muted">Dans le config.lua du script :</span>
-                  <code>Config.Licence = '{it.licence_key}'</code>
-                  <CopyText text={`Config.Licence = '${it.licence_key}'`} label="Copier la ligne" />
+                  <span className="muted">Déjà mise dans le script téléchargé : rien à copier.</span>
                 </div>
                 <div className="muted" style={{ fontSize: 12 }}>
                   {it.licence_status !== 'active'

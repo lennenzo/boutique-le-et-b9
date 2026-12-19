@@ -78,8 +78,10 @@ Sur Discord : *Paramètres du salon > Intégrations > Webhooks > Nouveau webhook
 - **Salon ventes** (`DISCORD_WEBHOOK_VENTES`, à garder privé staff) : chaque vente y est annoncée (montant, scripts, e-mail masqué, lien de la commande).
 
 ## Licences (1 achat = 1 serveur)
-- Chaque script acheté reçoit une clé `B9R-XXXX-XXXX-XXXX-XXXX`, affichée sur la page de commande du client (avec la ligne `Config.Licence = '...'` à copier).
-- Le module Lua `licence_b9r` (zip à part) appelle `POST /api/licence/verify` au démarrage du script : la 1re IP est liée à la clé, une autre IP est refusée et le script s'arrête.
+- Chaque script acheté reçoit une clé `B9R-XXXX-XXXX-XXXX-XXXX`, affichée sur la page de commande du client.
+- Rien à préparer : mets le zip normal du script dans l'admin. Au téléchargement, le site ajoute tout seul `licence_b9r.lua` (brouillé, avec la clé de l'acheteur dedans) à côté de chaque `fxmanifest.lua` et la ligne `server_script 'licence_b9r.lua'`. Le client n'a rien à copier. Un zip sans `fxmanifest.lua` est envoyé tel quel. Un zip de plus de 4 Mo est préparé une fois dans Blob (`telechargements/`) puis réutilisé.
+- `Config.Licence = '...'` dans le config.lua (ou la convar `<ressource>_licence`) reste possible pour mettre une autre clé, par exemple une licence offerte.
+- Le module Lua `licence_b9r` appelle `POST /api/licence/verify` au démarrage du script : la 1re IP est liée à la clé, une autre IP est refusée et le script s'arrête.
 - Admin > Licences : réinitialiser le serveur, bloquer/débloquer, offrir une clé, voir les démarrages refusés. Un remboursement Stripe bloque les clés de la commande.
 - Le champ « Ressource » du script dans l'admin doit être le nom donné à `proteger.py`.
 
